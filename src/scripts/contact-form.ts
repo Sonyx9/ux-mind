@@ -1,11 +1,12 @@
 // Odeslání kontaktního formuláře: uloží lead (Google Sheet přes Apps Script),
 // pošle notifikaci nám + potvrzení klientovi a přesměruje na děkovací stránku.
 // Aktivní jen když je formulář živý (features.contactForm=true → není disabled).
-import { submitForm } from './forms';
+import { submitForm, armForm, botSignals } from './forms';
 
 (function () {
   const form = document.querySelector<HTMLFormElement>('form.contact-form');
   if (!form) return;
+  armForm(form);
 
   // Předvyplnění oblasti z odkazu (?oblast=ux-audit); neznámou hodnotu ignorujeme
   const oblast = new URLSearchParams(location.search).get('oblast');
@@ -40,6 +41,7 @@ import { submitForm } from './forms';
       consent: 'odesláním formuláře',
       lang: form.dataset.lang || 'cs',
       source: location.pathname,
+      ...botSignals(form),
     });
 
     window.location.href = form.dataset.redirect || '/dekujeme/';

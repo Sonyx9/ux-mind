@@ -32,3 +32,29 @@ export function submitForm(data: Record<string, string>): boolean {
     return false;
   }
 }
+
+// ── Ochrana proti botům bez CAPTCHA ─────────────────────────────
+// Server (apps-script/Code.gs) vyžaduje: _ia=1 (proběhla interakce s formulářem),
+// _t ≥ 3000 ms (doba od načtení formuláře) a prázdný honeypot _gotcha.
+// Bot, který POSTuje rovnou na endpoint nebo formulář vyplní skriptem, tyto
+// signály nemá → server ho zapíše do listu „Spam" a nic neodešle.
+const armed = new WeakMap<HTMLFormElement, { t0: number; ia: boolean }>();
+
+export function armForm(form: HTMLFormElement): void {
+  if (armed.has(form)) return;
+  const state = { t0: Date.now(), ia: false };
+  armed.set(form, state);
+  const mark = () => { state.ia = true; };
+  ['keydown', 'pointerdown', 'touchstart', 'input'].forEach(ev =>
+    form.addEventListener(ev, mark, { once: true, passive: true })
+  );
+}
+
+export function botSignals(form: HTMLFormElement): Record<string, string> {
+  const s = armed.get(form);
+  return {
+    _t: s ? String(Date.now() - s.t0) : '',
+    _ia: s && s.ia ? '1' : '',
+    _gotcha: (form.querySelector('[name="_gotcha"]') as HTMLInputElement | null)?.value || '',
+  };
+}

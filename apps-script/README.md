@@ -60,8 +60,11 @@ lokální pracovní kopie k vložení do Apps Scriptu, do gitu se necommituje.
 | Newsletter | Datum · E-mail · Souhlas · Zdroj |
 
 ## Poznámky
-- **Anti-spam:** honeypot (skryté pole `_gotcha`) je aktivní. Navíc volitelný token
-  `SHARED_SECRET` (v `Code.gs` + stejný na webu) — zapneme, když začne chodit spam.
+- **Anti-spam (od 2. 12. 2026, bez CAPTCHA):** server vyžaduje interakci s formulářem (`_ia=1`),
+  čas vyplnění ≥ 3 s (`_t`) a prázdný honeypot `_gotcha` (mimo obrazovku); dál filtruje odkazy,
+  nelatinkový text a limity (3/h na e-mail, 30/h celkem). Podezřelé odeslání jde do listu
+  **„Spam“** s důvodem — bez notifikace a bez e-mailu odesílateli. Prahy jsou nahoře v sekci
+  „Anti-spam“ v `Code.gs`. `SHARED_SECRET` nemá smysl (token by byl ve veřejném JS).
 - **Limity Gmailu:** ~100 příchozích akcí / e-mailů denně (běžný Gmail) — pro kontaktní
   formulář bohatě stačí.
 - **GDPR:** souhlas se posílá jako `consent`, marketing zvlášť jako `marketing`; data jsou

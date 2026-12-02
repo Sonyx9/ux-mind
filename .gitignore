@@ -47,3 +47,6 @@ apps-script/Code.gs
 # inventura videí z FC (velké soubory, mimo git)
 _video-inventura/
 video-FC/
+
+# zálohy Apps Scriptu (obsahují Slack webhook)
+apps-script/*.bak*
