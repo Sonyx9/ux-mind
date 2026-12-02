@@ -34,20 +34,20 @@ const flatNav: { href: string; label: string; indent: boolean }[] =
 const footerSegments = getFooterSegments(lang).map(s => ({ href: base + s.href, label: s.label }));
 
 const t = {
-  cs: { desc: 'UX výzkum, UX audit a eye tracking. Odhalujeme, kde uživatelé tápou a co má smysl zlepšit.', nav: 'Navigace', segments: 'Pro koho', contact: 'Kontakt', rights: 'Všechna práva vyhrazena.', tagline: 'UX / EYE TRACKING / VÝZKUM UŽIVATELŮ', policy: 'Zásady cookies', privacy: 'Zpracování osobních údajů', settings: 'Nastavení cookies' },
-  en: { desc: 'We specialise in UX research, UX audits and eye tracking. We help companies build better digital products.', nav: 'Navigation', segments: 'For whom', contact: 'Contact', rights: 'All rights reserved.', tagline: 'UX / EYE TRACKING / USER RESEARCH', policy: 'Cookie policy', privacy: 'Privacy policy', settings: 'Cookie settings' },
-  de: { desc: 'Wir sind auf UX-Forschung, UX-Audits und Eye Tracking spezialisiert. Wir helfen Unternehmen, bessere digitale Produkte zu entwickeln.', nav: 'Navigation', segments: 'Für wen', contact: 'Kontakt', rights: 'Alle Rechte vorbehalten.', tagline: 'UX / EYE TRACKING / NUTZERFORSCHUNG', policy: 'Cookie-Richtlinie', privacy: 'Datenschutz', settings: 'Cookie-Einstellungen' },
-  fr: { desc: 'Nous sommes spécialisés en recherche UX, audits UX et eye tracking. Nous aidons les entreprises à créer de meilleurs produits numériques.', nav: 'Navigation', segments: 'Pour qui', contact: 'Contact', rights: 'Tous droits réservés.', tagline: 'UX / EYE TRACKING / RECHERCHE UTILISATEURS', policy: 'Politique cookies', privacy: 'Confidentialité', settings: 'Paramètres cookies' },
-  es: { desc: 'Nos especializamos en investigación UX, auditorías UX y eye tracking. Ayudamos a las empresas a crear mejores productos digitales.', nav: 'Navegación', segments: 'Para quién', contact: 'Contacto', rights: 'Todos los derechos reservados.', tagline: 'UX / EYE TRACKING / INVESTIGACIÓN DE USUARIOS', policy: 'Política de cookies', privacy: 'Privacidad', settings: 'Configuración de cookies' },
+  cs: { allSegments: 'všechny obory', desc: 'UX výzkum, UX audit a eye tracking. Odhalujeme, kde uživatelé tápou a co má smysl zlepšit.', nav: 'Navigace', segments: 'Pro koho', contact: 'Kontakt', rights: 'Všechna práva vyhrazena.', tagline: 'UX / EYE TRACKING / VÝZKUM UŽIVATELŮ', policy: 'Zásady cookies', privacy: 'Zpracování osobních údajů', settings: 'Nastavení cookies' },
+  en: { allSegments: 'all industries', desc: 'We specialise in UX research, UX audits and eye tracking. We help companies build better digital products.', nav: 'Navigation', segments: 'For whom', contact: 'Contact', rights: 'All rights reserved.', tagline: 'UX / EYE TRACKING / USER RESEARCH', policy: 'Cookie policy', privacy: 'Privacy policy', settings: 'Cookie settings' },
+  de: { allSegments: 'alle Branchen', desc: 'Wir sind auf UX-Forschung, UX-Audits und Eye Tracking spezialisiert. Wir helfen Unternehmen, bessere digitale Produkte zu entwickeln.', nav: 'Navigation', segments: 'Für wen', contact: 'Kontakt', rights: 'Alle Rechte vorbehalten.', tagline: 'UX / EYE TRACKING / NUTZERFORSCHUNG', policy: 'Cookie-Richtlinie', privacy: 'Datenschutz', settings: 'Cookie-Einstellungen' },
+  fr: { allSegments: 'tous les secteurs', desc: 'Nous sommes spécialisés en recherche UX, audits UX et eye tracking. Nous aidons les entreprises à créer de meilleurs produits numériques.', nav: 'Navigation', segments: 'Pour qui', contact: 'Contact', rights: 'Tous droits réservés.', tagline: 'UX / EYE TRACKING / RECHERCHE UTILISATEURS', policy: 'Politique cookies', privacy: 'Confidentialité', settings: 'Paramètres cookies' },
+  es: { allSegments: 'todos los sectores', desc: 'Nos especializamos en investigación UX, auditorías UX y eye tracking. Ayudamos a las empresas a crear mejores productos digitales.', nav: 'Navegación', segments: 'Para quién', contact: 'Contacto', rights: 'Todos los derechos reservados.', tagline: 'UX / EYE TRACKING / INVESTIGACIÓN DE USUARIOS', policy: 'Política de cookies', privacy: 'Privacidad', settings: 'Configuración de cookies' },
 };
 const s = t[lang] ?? t.en;
 ---
 
 {showContactCta && <ContactCta href={`${base}/kontakt`} />}
 
-<footer class="border-t border-brand-black/10 desktop-gutter-x py-12 mt-24">
-  <div class:list={["max-w-7xl mx-auto grid grid-cols-1 gap-12 px-6 md:px-0", footerSegments.length ? "md:grid-cols-6" : "md:grid-cols-4"]}>
-    <div class="md:col-span-2">
+<footer class="border-t border-brand-black/10 desktop-gutter-x py-10 md:py-12 mt-12 md:mt-24">
+  <div class:list={["max-w-7xl mx-auto grid grid-cols-2 gap-x-6 gap-y-8 md:gap-12 px-6 md:px-0", footerSegments.length ? "md:grid-cols-6" : "md:grid-cols-4"]}>
+    <div class="col-span-2">
       <img src={`${base}/logo.svg`} alt="UX Mind" title="UX Mind" width="551" height="94" loading="lazy" decoding="async" class="h-6 w-auto mb-4" />
       <p class="text-sm text-brand-black/60 max-w-xs leading-relaxed">
         {s.desc}
@@ -56,10 +56,10 @@ const s = t[lang] ?? t.en;
 
     <div>
       <p class="font-mono text-xs tracking-widest uppercase mb-4 text-brand-black/60">{s.nav}</p>
-      <ul class="space-y-2">
+      <ul class="md:space-y-2">
         {flatNav.map(link => (
           <li class={link.indent ? 'pl-3' : ''}>
-            <a href={link.href} class="text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
+            <a href={link.href} class="inline-block py-2 md:inline md:py-0 text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
               {link.label}
             </a>
           </li>
@@ -68,12 +68,12 @@ const s = t[lang] ?? t.en;
     </div>
 
     {footerSegments.length > 0 && (
-      <div class="md:col-span-2">
+      <div class="hidden md:block md:col-span-2">
         <p class="font-mono text-xs tracking-widest uppercase mb-4 text-brand-black/60">{s.segments}</p>
         <ul class="grid grid-cols-2 gap-x-8 gap-y-2">
           {footerSegments.map(link => (
             <li>
-              <a href={link.href} class="text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">{link.label}</a>
+              <a href={link.href} class="inline-block py-2 md:inline md:py-0 text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">{link.label}</a>
             </li>
           ))}
         </ul>
@@ -82,14 +82,14 @@ const s = t[lang] ?? t.en;
 
     <div>
       <p class="font-mono text-xs tracking-widest uppercase mb-4 text-brand-black/60">{s.contact}</p>
-      <ul class="space-y-2">
+      <ul class="md:space-y-2">
         <li>
-          <a href="mailto:spoluprace@uxmind.cz" class="text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
+          <a href="mailto:spoluprace@uxmind.cz" class="inline-block py-2 md:inline md:py-0 text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
             spoluprace@uxmind.cz
           </a>
         </li>
         <li>
-          <a href="tel:+420605907866" class="text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
+          <a href="tel:+420605907866" class="inline-block py-2 md:inline md:py-0 text-sm text-brand-black/60 hover:text-[#2D62FC] transition-colors">
             +420 605 907 866
           </a>
         </li>
@@ -99,18 +99,21 @@ const s = t[lang] ?? t.en;
         <p class="text-sm text-brand-black/60">IČO: 29714966</p>
       </div>
     </div>
+    {footerSegments.length > 0 && lang === 'cs' && (
+      <a href={`${base}/segmenty`} class="md:hidden col-span-2 inline-flex items-center min-h-[44px] border-t border-brand-black/10 pt-2 font-mono text-xs tracking-widest uppercase text-brand-black/70 hover:text-[#2D62FC]">{s.segments}: {s.allSegments} →</a>
+    )}
   </div>
 
-  <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-brand-black/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-6 md:px-0">
+  <div class="max-w-7xl mx-auto mt-8 md:mt-12 pt-6 md:pt-8 border-t border-brand-black/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 px-6 md:px-0">
     <p class="font-mono text-xs text-brand-black/60">
-      <a href="https://lukaskoula.com/tvorba-webu/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">Lukáš Koula</a> © {currentYear} UX MIND Research Lab s.r.o. {s.rights}
+      <a href="https://lukaskoula.com/tvorba-webu/" target="_blank" rel="noopener noreferrer" class="inline-block py-2 md:inline md:py-0 font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">Lukáš Koula</a> © {currentYear} UX MIND Research Lab s.r.o. {s.rights}
     </p>
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
       {privacyPolicyHref && (
-        <a href={privacyPolicyHref} class="font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.privacy}</a>
+        <a href={privacyPolicyHref} class="inline-block py-2 md:inline md:py-0 font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.privacy}</a>
       )}
-      <a href={cookiePolicyHref} class="font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.policy}</a>
-      <button type="button" onclick="window.uxmindConsent && window.uxmindConsent.open()" class="font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.settings}</button>
+      <a href={cookiePolicyHref} class="inline-block py-2 md:inline md:py-0 font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.policy}</a>
+      <button type="button" onclick="window.uxmindConsent && window.uxmindConsent.open()" class="inline-block py-2 md:inline md:py-0 font-mono text-xs text-brand-black/60 hover:text-[#2D62FC] transition-colors">{s.settings}</button>
       <p class="font-mono text-xs text-brand-black/60">{s.tagline}</p>
     </div>
   </div>

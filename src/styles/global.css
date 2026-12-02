@@ -228,7 +228,7 @@ rect.viz-bar {
     --hero-forwhom-mb: max(68px, calc(var(--hh) * 0.105));
   }
   .hero-home .hero-grid-bg { background-size: 25% 33.333%; }
-  .hero-home .hero-brain { left: 22.9%; top: 7.8%; width: 79.9%; height: 77.8%; }
+  .hero-home .hero-brain { left: calc(22.9% - 76px); top: 7.8%; width: 79.9%; height: 77.8%; }
 
   .hero-home .hero-main {
     position: absolute;
@@ -347,4 +347,10 @@ rect.viz-bar {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-home .hero-scroll { animation: none; }
+}
+
+/* Větší oblast klepnutí u samostatných textových odkazů na mobilu (bez vizuální změny) */
+@media (max-width: 1023px) {
+  .tap-44 { position: relative; }
+  .tap-44::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
 }

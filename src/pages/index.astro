@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import HomeHero from '../components/HomeHero.astro';
+import HomeServices from '../components/HomeServices.astro';
 import Footer from '../components/Footer.astro';
 import YouTubeFacade from '../components/YouTubeFacade.astro';
 const homeStudies = [
@@ -109,8 +110,11 @@ const clientLogos = [
     }
   </style>
 
+  <!-- SERVICES SECTION -->
+  <HomeServices lang="cs" />
+
   <!-- VIDEO: EYE TRACKING NA STADIONU (FC Hradec Králové) -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
+  <section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-8 lg:gap-14 items-center">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ EYE TRACKING V TERÉNU ]</p>
@@ -119,7 +123,7 @@ const clientLogos = [
           Na zápase FC Hradec Králové jsme fanouškům nasadili eye-trackingové brýle a zaznamenali jejich pohled od vstupu přes občerstvení až po penaltu.
           Oranžový kroužek ukazuje, kam se v danou chvíli opravdu dívají.
         </p>
-        <p class="mt-7"><a href="/sluzby/terenni-mereni" class="font-mono text-xs tracking-widest border-b border-brand-black pb-0.5 hover:text-brand-blue hover:border-brand-blue transition-colors">JAK MĚŘENÍ V TERÉNU PROBÍHÁ →</a></p>
+        <p class="mt-7"><a href="/sluzby/terenni-mereni" class="tap-44 font-mono text-xs tracking-widest border-b border-brand-black pb-0.5 hover:text-brand-blue hover:border-brand-blue transition-colors">JAK MĚŘENÍ V TERÉNU PROBÍHÁ →</a></p>
       </div>
       <div class="relative">
         <YouTubeFacade youtubeId={promoVideo.youtubeId} title={promoVideo.title} poster={promoVideo.poster} posterAlt="Fanoušek s mobilními eye-trackingovými brýlemi sleduje zápas na stadionu FC Hradec Králové" />
@@ -128,140 +132,54 @@ const clientLogos = [
     </div>
   </section>
 
-  <!-- SERVICES SECTION -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="mb-12 max-w-3xl">
-      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ NAŠE SLUŽBY ]</p>
-      <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Co děláme<span style="color:#2D62FC">.</span></h2>
+  <!-- JAK MĚŘÍME: tři vrstvy dat (návrh 2026-12, bez čísel a otázek, ať se neopakuje se službami) -->
+  <section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto" aria-labelledby="mereni-h2">
+    <div class="mb-8 md:mb-12 max-w-3xl">
+      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ JAK MĚŘÍME ]</p>
+      <h2 id="mereni-h2" class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Co uživatel vidí, jak reaguje<br class="hidden md:block"/> a co ho zatěžuje<span style="color:#2D62FC">.</span></h2>
       <p class="text-sm text-brand-black/60 leading-relaxed">
-        Pomáháme zjistit, kde web, aplikace nebo komunikace lidem komplikuje cestu. Problém změříme, vysvětlíme jeho příčinu a doporučíme, co upravit jako první.
-      </p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-brand-black/10">
-      {[
-        {
-          num: '01',
-          title: 'UX Audit',
-          desc: 'Projdeme váš web, e-shop nebo aplikaci očima uživatele. Najdeme místa, kde lidé tápou, nedokončí objednávku nebo přehlédnou důležitou informaci. Dostanete seznam úprav seřazený podle priority.',
-          href: '/sluzby/ux-audit',
-          tags: ['Analýza', 'Doporučení', 'Prioritizace'],
-        },
-        {
-          num: '02',
-          title: 'Testování uživatelů',
-          desc: 'Dáme reálným uživatelům konkrétní úkoly a sledujeme, zda je dokážou splnit. Uvidíte, kde se ztrácejí, čemu nerozumějí a proč odcházejí — spolu s návrhy, co změnit.',
-          href: '/sluzby/testovani-uzivatelu',
-          tags: ['Úkolové scénáře', 'Úspěšnost', 'Kvalitativní vhledy'],
-        },
-        {
-          num: '03',
-          title: 'Eye Tracking',
-          desc: 'Pomocí eye trackingu změříme, kam se lidé skutečně dívají. Heatmapy a záznam pohledu odhalí, čeho si všimnou, co přehlédnou a zda je důležitý obsah vede správným směrem.',
-          href: '/sluzby/eye-tracking',
-          tags: ['Heatmapa', 'Čas do prvního pohledu', 'Dráha pohledu'],
-        },
-        {
-          num: '04',
-          title: 'Terénní měření',
-          desc: 'Sledujeme chování zákazníků přímo tam, kde se rozhodují — v prodejně, showroomu, na akci nebo u fyzického produktu. Mobilní eye-tracking brýle ukážou, čeho si v reálném prostředí všimnou a co minou.',
-          href: '/sluzby/terenni-mereni',
-          tags: ['Mobilní eye-tracking', 'Reálný kontext', 'Pozorování'],
-        },
-        {
-          num: '05',
-          title: 'UX Výzkum',
-          desc: 'Když potřebujete pochopit nejen co nefunguje, ale také proč. Propojíme rozhovory, pozorování, testování a měření reakcí, abyste mohli rozhodovat podle skutečných potřeb uživatelů.',
-          href: '/sluzby/ux-vyzkum',
-          tags: ['Eye-tracking', 'Biometrie', 'Dotazníky'],
-        },
-        {
-          num: '06',
-          title: 'Případové studie',
-          desc: 'Podívejte se, co odhalila skutečná měření: 40 % uchazečů nenašlo cestu k volným pozicím a hlavní CTA zaznamenalo 92 % respondentů. Ukazujeme data i změny, ke kterým vedla.',
-          href: '/pripadove-studie',
-          tags: ['Výsledky', 'Data', 'Rozhodnutí'],
-        },
-      ].map(service => (
-        <a href={service.href} class="group bg-brand-white p-8 hover:bg-brand-black hover:text-brand-white transition-colors duration-300">
-          <div class="flex justify-between items-start mb-8">
-            <p class="font-mono text-xs text-brand-black/60 group-hover:text-brand-white/60">{service.num}</p>
-            <span class="font-mono text-xs group-hover:text-brand-white/60">→</span>
-          </div>
-          <h3 class="font-display text-3xl font-bold mb-4 leading-tight">{service.title}</h3>
-          <p class="text-sm text-brand-black/60 group-hover:text-brand-white/60 leading-relaxed mb-6">{service.desc}</p>
-          <div class="flex flex-wrap gap-2">
-            {service.tags.map(tag => (
-              <span class="font-mono text-xs border border-brand-black/20 group-hover:border-brand-white/20 px-2 py-1">{tag}</span>
-            ))}
-          </div>
-        </a>
-      ))}
-    </div>
-    <!-- Testovací balíčky — černý pás, ať vyniknou -->
-    <a href="/sluzby/testovaci-balicky" class="group flex flex-col md:flex-row md:items-center justify-between gap-4 bg-brand-black text-brand-white border border-brand-black p-8 hover:bg-[#2D62FC] transition-colors duration-300">
-      <div>
-        <p class="font-mono text-xs text-brand-white/60 tracking-widest mb-2">[ TESTOVACÍ BALÍČKY ]</p>
-        <p class="font-display text-2xl font-bold leading-tight">Od rychlé kontroly po výzkum do hloubky. Vyberte si rozsah podle toho, co potřebujete zjistit.</p>
-      </div>
-      <span class="font-mono text-xs tracking-widest uppercase shrink-0">POROVNAT BALÍČKY →</span>
-    </a>
-  </section>
-
-  <!-- TŘI OTÁZKY, TŘI MĚŘENÍ -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="mb-12 max-w-3xl">
-      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ TŘI OTÁZKY, TŘI MĚŘENÍ ]</p>
-      <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Co uživatel vidí, jak reaguje<br/>a co ho zatěžuje<span style="color:#2D62FC">.</span></h2>
-      <p class="text-sm text-brand-black/60 leading-relaxed">
-        Analytika ukáže, KAM lidé klikli. Dotazník ukáže, CO si myslí. My měříme třetí vrstvu:
+        Analytika ukáže, kam lidé klikli. Dotazník ukáže, co si myslí. My měříme třetí vrstvu:
         co skutečně viděli, jak silně reagovali a kde je rozhraní mentálně přetížilo.
       </p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-black/10">
+    <div class="relative grid grid-cols-1 md:grid-cols-3 border-y border-brand-black/15">
+      {[0, 33.333, 66.667, 100].flatMap(x => [0, 100].map(y => (
+        <span class="mer-cross hidden md:block" style={`left:${x}%; top:${y}%;`} aria-hidden="true"></span>
+      )))}
       {[
-        {
-          q: 'Vidí to vůbec?',
-          desc: 'Vizuální pozornost — kam se lidé dívají jako první, jak dlouho se u čeho zdrží a co úplně minou. Eye tracking objektivně zachytí, co uživatel skutečně viděl.',
-          tool: 'EYE-TRACKING',
-        },
-        {
-          q: 'Jak silně reaguje?',
-          desc: 'Jak silně tělo reaguje (kožní vodivost) a co prozradí mimika — vždy v kontextu úkolu. Interpretujeme je s limity — žádné „čtení emocí“.',
-          tool: 'KOŽNÍ VODIVOST + MIMIKA',
-        },
-        {
-          q: 'Zvládá to bez námahy?',
-          desc: 'Kognitivní zátěž jako jedno srozumitelné skóre 0–100. Zjistíte, kde rozhraní uživatele přetěžuje, i když úkol nakonec splní.',
-          tool: 'MODEL EMLI',
-        },
-      ].map((item, i) => (
-        <div class="bg-brand-white p-8 flex flex-col">
-          <p class="font-mono text-xs text-brand-black/60 mb-8">0{i + 1}</p>
-          <h3 class="font-display text-2xl font-bold mb-4 leading-tight">{item.q}</h3>
-          <p class="text-sm text-brand-black/60 leading-relaxed mb-6">{item.desc}</p>
-          <p class="mt-auto"><span class="font-mono text-xs border border-brand-black/20 px-2 py-1 tracking-widest">{item.tool}</span></p>
+        { label: 'POZORNOST', title: 'Eye tracking', lead: 'Co uživatel skutečně viděl a co minul.', desc: 'Kam se lidé dívají jako první, jak dlouho se u čeho zdrží a co úplně přehlédnou. Objektivně, bez spoléhání na to, co si pamatují.' },
+        { label: 'REAKCE', title: 'Kožní vodivost a mimika', lead: 'Jak silně na obsah reaguje.', desc: 'Jak silně tělo reaguje a co prozradí výraz tváře, vždy v kontextu úkolu. Interpretujeme to s limity, žádné „čtení emocí“.' },
+        { label: 'ZÁTĚŽ', title: 'Model EMLI', lead: 'Kolik ho rozhraní stojí námahy.', cta: { label: 'CHCI ZMĚŘIT ZÁTĚŽ →', href: '/kontakt' }, desc: 'Ukáže, kde rozhraní uživatele přetěžuje, i když úkol nakonec splní. Jak skóre vzniká, vysvětlujeme hned níže.' },
+      ].map((m, i) => (
+        <div class={`mer-col py-6 md:py-10 ${i > 0 ? 'border-t md:border-t-0 md:border-l border-brand-black/15' : ''}`}>
+          <p class="font-mono text-xs tracking-widest text-brand-black/60 mb-3 md:mb-6"><span class="inline-block w-1.5 h-1.5 rounded-full align-middle mr-2" style="background:#2D62FC"></span>{m.label}</p>
+          <h3 class="font-display text-2xl font-bold leading-tight">{m.title}</h3>
+          <p class="font-display text-base text-brand-black/75 leading-snug mt-2 md:mb-4">{m.lead}</p>
+          <p class="hidden md:block text-sm text-brand-black/60 leading-relaxed">{m.desc}</p>
+          {m.cta && <a href={m.cta.href} class="md:hidden seg-link inline-flex items-center min-h-[44px] mt-2 font-mono text-xs tracking-widest">{m.cta.label}</a>}
         </div>
       ))}
     </div>
-    <!-- Slovníček zkratek -->
-    <details class="group border border-brand-black/15 mt-6">
-        <summary class="flex justify-between items-center gap-6 cursor-pointer p-5 font-mono text-xs tracking-widest list-none [&::-webkit-details-marker]:hidden">
-          [ SLOVNÍK POJMŮ ]
-          <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-        </summary>
-        <dl class="px-5 pb-6 space-y-4">
-            <div><dt class="font-display font-bold mb-1">TTFF</dt><dd class="text-sm text-brand-black/70 leading-relaxed">čas do první fixace pohledu</dd></div>
-            <div><dt class="font-display font-bold mb-1">AOI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">sledovaná oblast zájmu (Area of Interest)</dd></div>
-            <div><dt class="font-display font-bold mb-1">dwell time</dt><dd class="text-sm text-brand-black/70 leading-relaxed">celkový čas strávený pohledem v oblasti</dd></div>
-            <div><dt class="font-display font-bold mb-1">scanpath</dt><dd class="text-sm text-brand-black/70 leading-relaxed">dráha pohledu mezi fixacemi</dd></div>
-            <div><dt class="font-display font-bold mb-1">GSR</dt><dd class="text-sm text-brand-black/70 leading-relaxed">měření kožní vodivosti, indikátor fyziologického arousalu</dd></div>
-            <div><dt class="font-display font-bold mb-1">EMLI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">index mentální (kognitivní) zátěže odvozený z eye-tracking metrik</dd></div>
-        </dl>
-      </details>
+    <!-- Slovník pojmů: bez rámečku, rozbalí se do tří sloupců -->
+    <details class="group mt-6">
+      <summary class="inline-flex items-center gap-3 cursor-pointer min-h-[44px] font-mono text-xs tracking-widest list-none [&::-webkit-details-marker]:hidden hover:text-[#2D62FC]">
+        [ SLOVNÍK POJMŮ ]
+        <span class="text-base leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-4">
+        <div><dt class="font-display font-bold">GSR</dt><dd class="text-sm text-brand-black/70 leading-relaxed">měření kožní vodivosti, indikátor fyziologického arousalu</dd></div>
+        <div><dt class="font-display font-bold">EMLI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">index mentální (kognitivní) zátěže odvozený z eye-tracking metrik</dd></div>
+      </dl>
+    </details>
+    <style>
+      .mer-cross { position:absolute; width:14px; height:14px; transform:translate(-50%,-50%); pointer-events:none;
+        background: linear-gradient(rgba(10,10,10,.28),rgba(10,10,10,.28)) center/14px 1px no-repeat, linear-gradient(rgba(10,10,10,.28),rgba(10,10,10,.28)) center/1px 14px no-repeat; }
+      @media (min-width:1024px){ .mer-col{ padding-left:2rem; padding-right:2rem; } .mer-col:first-of-type{ padding-left:0; } .mer-col:last-of-type{ padding-right:0; } }
+    </style>
   </section>
 
   <!-- EMLI SECTION -->
-  <section class="desktop-gutter-x py-24 bg-brand-black text-brand-white">
+  <section class="hidden md:block desktop-gutter-x py-24 bg-brand-black text-brand-white">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
       <div>
         <p class="font-mono text-[11px] tracking-normal whitespace-nowrap md:text-xs md:tracking-widest md:whitespace-normal text-brand-white/70 mb-6">[ EMLI — EYE-TRACKING MENTAL LOAD INDEX ]</p>
@@ -304,26 +222,8 @@ const clientLogos = [
     </div>
   </section>
 
-  <!-- STATS SECTION -->
-  <section class="desktop-gutter-x py-16 border-t border-brand-black/10">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-      {[
-        { num: '5+', label: 'Realizovaných studií' },
-        { num: '800+', label: 'Respondentů ve studiích' },
-        { num: '8', label: 'Metrik v modelu EMLI' },
-        { num: '0–100', label: 'Škála indexu zátěže' },
-      ].map(stat => (
-        <div class="text-center">
-          <p class="font-display text-5xl md:text-6xl font-bold mb-3">{stat.num}</p>
-          <div class="border-t border-brand-black/15 mb-2"></div>
-          <p class="font-mono text-xs text-brand-black/60 tracking-widest uppercase">{stat.label}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
   <!-- VÝZKUM A TECHNOLOGIE -->
-  <section class="desktop-gutter-x py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
+  <section class="desktop-gutter-x py-16 md:py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ LABORATOŘ A TECHNOLOGIE ]</p>
@@ -346,7 +246,7 @@ const clientLogos = [
           do klientských projektů — od návrhu měření až po srozumitelnou interpretaci výsledků.
         </p>
       </div>
-      <div class="flex flex-col">
+      <div class="hidden md:flex flex-col">
         <!-- Fotka vyplní výšku sloupce (ořez object-cover) -->
         <div class="border border-brand-black flex flex-col flex-1 min-h-0">
           <img
@@ -366,20 +266,20 @@ const clientLogos = [
   </section>
 
   <!-- PŘÍPADOVÉ STUDIE -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="flex justify-between items-end mb-12">
+  <section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-8 md:mb-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ PŘÍPADOVÉ STUDIE ]</p>
         <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Co odhalilo<br/>měření<span style="color:#2D62FC">.</span></h2>
       </div>
-      <a href="/pripadove-studie" class="font-mono text-xs tracking-widest border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
+      <a href="/pripadove-studie" class="tap-44 font-mono text-xs tracking-widest border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
         VŠECHNY STUDIE →
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-black/10 border border-brand-black/10">
+    <div class="cs-swipe flex md:grid md:grid-cols-3 gap-px bg-brand-black/10 border border-brand-black/10 overflow-x-auto md:overflow-visible snap-x snap-mandatory">
       {homeStudies.map(study => (
-        <a href={study.href} class="group bg-brand-white p-8 flex flex-col hover:bg-brand-black transition-colors">
+        <a href={study.href} class="group bg-brand-white p-6 md:p-8 flex flex-col shrink-0 w-[82%] md:w-auto snap-start hover:bg-brand-black transition-colors">
           <div class="flex justify-between items-start gap-3 mb-6">
             <span class="font-mono text-xs text-brand-black/60 group-hover:text-brand-white/70 border border-brand-black/20 group-hover:border-brand-white/50 px-2 py-0.5 transition-colors">{study.category}</span>
           </div>
@@ -395,13 +295,13 @@ const clientLogos = [
   </section>
 
   <!-- JAK TO U NÁS FUNGUJE -->
-  <section class="desktop-gutter-x py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
-    <div class="flex flex-col items-start gap-6 md:flex-row md:justify-between md:items-end mb-12">
+  <section class="desktop-gutter-x py-16 md:py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
+    <div class="flex flex-col items-start gap-6 md:flex-row md:justify-between md:items-end mb-8 md:mb-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ PRŮBĚH SPOLUPRÁCE ]</p>
         <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Jak probíhá<br/>spolupráce<span style="color:#2D62FC">.</span></h2>
       </div>
-      <a href="/sluzby/testovaci-balicky" class="font-mono text-xs tracking-widest whitespace-nowrap border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
+      <a href="/sluzby/testovaci-balicky" class="tap-44 font-mono text-xs tracking-widest whitespace-nowrap border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
         TESTOVACÍ BALÍČKY →
       </a>
     </div>
@@ -413,10 +313,10 @@ const clientLogos = [
         { num: '04', title: 'Měření', desc: 'Testujeme v laboratoři nebo přímo v terénu. Hlídáme správný průběh i kvalitu zaznamenaných dat.' },
         { num: '05', title: 'Výsledky a doporučení', desc: 'Data propojíme s pozorováním a výpověďmi uživatelů. Dostanete jasné závěry, priority a doporučení, co upravit.' },
       ].map(step => (
-        <div class="bg-brand-white p-6 md:p-8">
-          <p class="font-mono text-xs text-brand-black/60 mb-6">{step.num}</p>
-          <h3 class="font-display text-base font-bold mb-3 whitespace-nowrap">{step.title}</h3>
-          <p class="text-sm text-brand-black/60 leading-relaxed">{step.desc}</p>
+        <div class="bg-brand-white px-5 py-4 md:p-8 flex items-baseline gap-4 md:block">
+          <p class="font-mono text-xs text-brand-black/60 md:mb-6">{step.num}</p>
+          <h3 class="font-display text-base font-bold md:mb-3 whitespace-nowrap">{step.title}</h3>
+          <p class="hidden md:block text-sm text-brand-black/60 leading-relaxed">{step.desc}</p>
         </div>
       ))}
     </div>
@@ -426,6 +326,11 @@ const clientLogos = [
 
   <Footer />
 </BaseLayout>
+
+<style>
+  .cs-swipe { scrollbar-width: none; }
+  .cs-swipe::-webkit-scrollbar { display: none; }
+</style>
 
 <script>
   import '../scripts/homepage';

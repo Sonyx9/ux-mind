@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
+import HomeServices from '../../components/HomeServices.astro';
 import HomeHero from '../../components/HomeHero.astro';
 import Footer from '../../components/Footer.astro';
 const homeStudies = [
@@ -93,139 +94,52 @@ const clientLogos = [
   </style>
 
   <!-- SERVICES SECTION -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="mb-12 max-w-3xl">
-      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ UNSERE LEISTUNGEN ]</p>
-      <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Was wir tun<span style="color:#2D62FC">.</span></h2>
-      <p class="text-sm text-brand-black/60 leading-relaxed">
-        Wir helfen herauszufinden, wo eine Website, App oder Kommunikation Menschen den Weg erschwert. Wir messen das Problem, erklären seine Ursache und empfehlen, was zuerst zu ändern ist.
-      </p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-brand-black/10">
-      {[
-        {
-          num: '01',
-          title: 'UX-Audit',
-          desc: 'Wir durchlaufen Ihre Website, Ihren Onlineshop oder Ihre App mit den Augen der Nutzer. Wir finden Stellen, an denen Menschen zögern, eine Bestellung nicht abschließen oder wichtige Informationen übersehen. Sie erhalten eine nach Priorität geordnete Liste an Anpassungen.',
-          href: '/de/leistungen/ux-audit',
-          tags: ['Analyse', 'Empfehlungen', 'Priorisierung'],
-        },
-        {
-          num: '02',
-          title: 'Nutzertests',
-          desc: 'Wir geben echten Nutzern konkrete Aufgaben und beobachten, ob sie diese lösen können. Sie sehen, wo sie sich verlieren, was sie nicht verstehen und warum sie abspringen — samt Vorschlägen, was zu ändern ist.',
-          href: '/de/leistungen/nutzertests',
-          tags: ['Aufgabenszenarien', 'Erfolgsquote', 'Qualitative Einsichten'],
-        },
-        {
-          num: '03',
-          title: 'Eye Tracking',
-          desc: 'Mit Eye Tracking messen wir, wohin Menschen wirklich schauen. Heatmaps und Blickaufzeichnungen zeigen, was ihnen auffällt, was sie übersehen und ob wichtiger Inhalt sie in die richtige Richtung lenkt.',
-          href: '/de/leistungen/eye-tracking',
-          tags: ['Heatmap', 'Zeit bis zum ersten Blick', 'Blickverlauf'],
-        },
-        {
-          num: '04',
-          title: 'Feldforschung',
-          desc: 'Wir beobachten das Verhalten von Kunden genau dort, wo sie entscheiden — im Geschäft, im Showroom, auf einer Veranstaltung oder am physischen Produkt. Mobile Eye-Tracking-Brillen zeigen, was ihnen im realen Umfeld auffällt und was sie übersehen.',
-          href: '/de/leistungen/feldforschung',
-          tags: ['Mobiles Eye-Tracking', 'Realer Kontext', 'Beobachtung'],
-        },
-        {
-          num: '05',
-          title: 'UX-Forschung',
-          desc: 'Wenn Sie nicht nur verstehen müssen, was nicht funktioniert, sondern auch warum. Wir verbinden Interviews, Beobachtung, Tests und die Messung von Reaktionen, damit Sie nach den tatsächlichen Bedürfnissen der Nutzer entscheiden können.',
-          href: '/de/leistungen/ux-forschung',
-          tags: ['Eye-Tracking', 'Biometrie', 'Fragebögen'],
-        },
-        {
-          num: '06',
-          title: 'Fallstudien',
-          desc: 'Sehen Sie, was echte Messungen zeigten: 40 % der Bewerber fanden nicht zu den offenen Stellen, und den Haupt-CTA nahmen 92 % der Befragten wahr. Wir zeigen die Daten und die Änderungen, zu denen sie führten.',
-          href: '/de/fallstudien',
-          tags: ['Ergebnisse', 'Daten', 'Entscheidungen'],
-        },
-      ].map(service => (
-        <a href={service.href} class="group bg-brand-white p-8 hover:bg-brand-black hover:text-brand-white transition-colors duration-300">
-          <div class="flex justify-between items-start mb-8">
-            <p class="font-mono text-xs text-brand-black/60 group-hover:text-brand-white/60">{service.num}</p>
-            <span class="font-mono text-xs group-hover:text-brand-white/60">→</span>
-          </div>
-          <h3 class="font-display text-3xl font-bold mb-4 leading-tight">{service.title}</h3>
-          <p class="text-sm text-brand-black/60 group-hover:text-brand-white/60 leading-relaxed mb-6">{service.desc}</p>
-          <div class="flex flex-wrap gap-2">
-            {service.tags.map(tag => (
-              <span class="font-mono text-xs border border-brand-black/20 group-hover:border-brand-white/20 px-2 py-1">{tag}</span>
-            ))}
-          </div>
-        </a>
-      ))}
-    </div>
-    <!-- Testovací balíčky — černý pás, ať vyniknou -->
-    <a href="/de/leistungen/test-pakete" class="group flex flex-col md:flex-row md:items-center justify-between gap-4 bg-brand-black text-brand-white border border-brand-black p-8 hover:bg-[#2D62FC] transition-colors duration-300">
-      <div>
-        <p class="font-mono text-xs text-brand-white/60 tracking-widest mb-2">[ TEST-PAKETE ]</p>
-        <p class="font-display text-2xl font-bold leading-tight">Von der schnellen Kontrolle bis zur Tiefenforschung. Wählen Sie den Umfang nach dem, was Sie herausfinden möchten.</p>
-      </div>
-      <span class="font-mono text-xs tracking-widest uppercase shrink-0">PAKETE VERGLEICHEN →</span>
-    </a>
-  </section>
+  <HomeServices lang="de" />
 
-  <!-- TŘI OTÁZKY, TŘI MĚŘENÍ -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="mb-12 max-w-3xl">
-      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ DREI FRAGEN, DREI MESSUNGEN ]</p>
-      <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Was Nutzer sehen, wie sie reagieren<br/>und was sie belastet<span style="color:#2D62FC">.</span></h2>
-      <p class="text-sm text-brand-black/60 leading-relaxed">
-        Analytics zeigt, WOHIN Menschen geklickt haben. Umfragen zeigen, WAS sie denken. Wir messen die dritte Ebene:
-        was sie tatsächlich gesehen haben, wie stark sie reagiert haben und wo die Oberfläche sie mental überlastet hat.
-      </p>
+  <!-- HOW WE MEASURE: three layers of data (same as CS) -->
+  <section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto" aria-labelledby="mereni-h2">
+    <div class="mb-8 md:mb-12 max-w-3xl">
+      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ WIE WIR MESSEN ]</p>
+      <h2 id="mereni-h2" class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">Was Nutzer sehen, wie sie reagieren<br class="hidden md:block"/> und was sie belastet<span style="color:#2D62FC">.</span></h2>
+      <p class="text-sm text-brand-black/60 leading-relaxed">Analytics zeigt, wohin Menschen geklickt haben. Umfragen zeigen, was sie denken. Wir messen die dritte Ebene: was sie tatsächlich gesehen haben, wie stark sie reagiert haben und wo die Oberfläche sie mental überlastet hat.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-black/10">
+    <div class="relative grid grid-cols-1 md:grid-cols-3 border-y border-brand-black/15">
+      {[0, 33.333, 66.667, 100].flatMap(x => [0, 100].map(y => (
+        <span class="mer-cross hidden md:block" style={`left:${x}%; top:${y}%;`} aria-hidden="true"></span>
+      )))}
       {[
-        {
-          q: 'Sehen sie es überhaupt?',
-          desc: 'Visuelle Aufmerksamkeit — wohin Menschen zuerst schauen, wie lange sie wo verweilen und was sie komplett übersehen. Eye Tracking hält objektiv fest, was Nutzer wirklich gesehen haben.',
-          tool: 'EYE-TRACKING',
-        },
-        {
-          q: 'Wie stark reagieren sie?',
-          desc: 'Wie stark der Körper reagiert (Hautleitfähigkeit) und was die Mimik verrät — immer im Kontext der Aufgabe. Wir deuten sie mit ihren Grenzen — kein „Emotionslesen“.',
-          tool: 'HAUTLEITFÄHIGKEIT + MIMIK',
-        },
-        {
-          q: 'Schaffen sie es ohne Anstrengung?',
-          desc: 'Kognitive Belastung als ein klar verständlicher Score von 0–100. Sie erfahren, wo die Oberfläche Nutzer überlastet, selbst wenn sie die Aufgabe am Ende schaffen.',
-          tool: 'MODELL EMLI',
-        },
-      ].map((item, i) => (
-        <div class="bg-brand-white p-8 flex flex-col">
-          <p class="font-mono text-xs text-brand-black/60 mb-8">0{i + 1}</p>
-          <h3 class="font-display text-2xl font-bold mb-4 leading-tight">{item.q}</h3>
-          <p class="text-sm text-brand-black/60 leading-relaxed mb-6">{item.desc}</p>
-          <p class="mt-auto"><span class="font-mono text-xs border border-brand-black/20 px-2 py-1 tracking-widest">{item.tool}</span></p>
+        { label: 'AUFMERKSAMKEIT', title: 'Eye Tracking', lead: 'Was der Nutzer wirklich gesehen und was er übersehen hat.', desc: 'Wohin Menschen zuerst schauen, wie lange sie wo verweilen und was sie komplett übersehen. Objektiv, ohne sich auf ihre Erinnerung zu verlassen.' },
+        { label: 'REAKTION', title: 'Hautleitfähigkeit und Mimik', lead: 'Wie stark er auf den Inhalt reagiert.', desc: 'Wie stark der Körper reagiert und was die Mimik verrät, immer im Kontext der Aufgabe. Wir deuten das mit seinen Grenzen, kein „Emotionslesen“.' },
+        { label: 'BELASTUNG', title: 'Modell EMLI', lead: 'Wie viel Mühe ihn die Oberfläche kostet.', desc: 'Zeigt, wo die Oberfläche Nutzer überlastet, selbst wenn sie die Aufgabe am Ende schaffen. Wie der Score entsteht, erklären wir gleich darunter.', cta: { label: 'BELASTUNG MESSEN LASSEN →', href: '/de/kontakt' } },
+      ].map((m, i) => (
+        <div class={`mer-col py-6 md:py-10 ${i > 0 ? 'border-t md:border-t-0 md:border-l border-brand-black/15' : ''}`}>
+          <p class="font-mono text-xs tracking-widest text-brand-black/60 mb-3 md:mb-6"><span class="inline-block w-1.5 h-1.5 rounded-full align-middle mr-2" style="background:#2D62FC"></span>{m.label}</p>
+          <h3 class="font-display text-2xl font-bold leading-tight">{m.title}</h3>
+          <p class="font-display text-base text-brand-black/75 leading-snug mt-2 md:mb-4">{m.lead}</p>
+          <p class="hidden md:block text-sm text-brand-black/60 leading-relaxed">{m.desc}</p>
+          {m.cta && <a href={m.cta.href} class="md:hidden seg-link inline-flex items-center min-h-[44px] mt-2 font-mono text-xs tracking-widest">{m.cta.label}</a>}
         </div>
       ))}
     </div>
-    <!-- Slovníček zkratek -->
-    <details class="group border border-brand-black/15 mt-6">
-        <summary class="flex justify-between items-center gap-6 cursor-pointer p-5 font-mono text-xs tracking-widest list-none [&::-webkit-details-marker]:hidden">
-          [ GLOSSAR ]
-          <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-        </summary>
-        <dl class="px-5 pb-6 space-y-4">
-            <div><dt class="font-display font-bold mb-1">TTFF</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Zeit bis zur ersten Blickfixation</dd></div>
-            <div><dt class="font-display font-bold mb-1">AOI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">beobachteter Interessenbereich (Area of Interest)</dd></div>
-            <div><dt class="font-display font-bold mb-1">Dwell Time</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Gesamtzeit, die der Blick in einem Bereich verweilt</dd></div>
-            <div><dt class="font-display font-bold mb-1">Scanpath</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Blickpfad zwischen den Fixationen</dd></div>
-            <div><dt class="font-display font-bold mb-1">GSR</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Messung der Hautleitfähigkeit, Indikator physiologischer Erregung</dd></div>
-            <div><dt class="font-display font-bold mb-1">EMLI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">aus Eye-Tracking-Metriken abgeleiteter Index der mentalen (kognitiven) Belastung</dd></div>
-        </dl>
-      </details>
+    <details class="group mt-6">
+      <summary class="inline-flex items-center gap-3 cursor-pointer min-h-[44px] font-mono text-xs tracking-widest list-none [&::-webkit-details-marker]:hidden hover:text-[#2D62FC]">
+        [ GLOSSAR ]
+        <span class="text-base leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 pt-4">
+        <div><dt class="font-display font-bold">GSR</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Messung der Hautleitfähigkeit, Indikator physiologischer Erregung</dd></div>
+        <div><dt class="font-display font-bold">EMLI</dt><dd class="text-sm text-brand-black/70 leading-relaxed">aus Eye-Tracking-Metriken abgeleiteter Index der mentalen (kognitiven) Belastung</dd></div>
+      </dl>
+    </details>
+    <style>
+      .mer-cross { position:absolute; width:14px; height:14px; transform:translate(-50%,-50%); pointer-events:none;
+        background: linear-gradient(rgba(10,10,10,.28),rgba(10,10,10,.28)) center/14px 1px no-repeat, linear-gradient(rgba(10,10,10,.28),rgba(10,10,10,.28)) center/1px 14px no-repeat; }
+      @media (min-width:1024px){ .mer-col{ padding-left:2rem; padding-right:2rem; } .mer-col:first-of-type{ padding-left:0; } .mer-col:last-of-type{ padding-right:0; } }
+    </style>
   </section>
 
   <!-- EMLI SECTION -->
-  <section class="desktop-gutter-x py-24 bg-brand-black text-brand-white">
+  <section class="hidden md:block desktop-gutter-x py-24 bg-brand-black text-brand-white">
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
       <div>
         <p class="font-mono text-[11px] tracking-normal whitespace-nowrap md:text-xs md:tracking-widest md:whitespace-normal text-brand-white/70 mb-6">[ EMLI — EYE-TRACKING MENTAL LOAD INDEX ]</p>
@@ -268,26 +182,8 @@ const clientLogos = [
     </div>
   </section>
 
-  <!-- STATS SECTION -->
-  <section class="desktop-gutter-x py-16 border-t border-brand-black/10">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-      {[
-        { num: '5+', label: 'Durchgeführte Studien' },
-        { num: '800+', label: 'Probanden in Studien' },
-        { num: '8', label: 'Metriken im Modell EMLI' },
-        { num: '0–100', label: 'Skala des Belastungsindex' },
-      ].map(stat => (
-        <div class="text-center">
-          <p class="font-display text-5xl md:text-6xl font-bold mb-3">{stat.num}</p>
-          <div class="border-t border-brand-black/15 mb-2"></div>
-          <p class="font-mono text-xs text-brand-black/60 tracking-widest uppercase">{stat.label}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
   <!-- VÝZKUM A TECHNOLOGIE -->
-  <section class="desktop-gutter-x py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
+  <section class="desktop-gutter-x py-16 md:py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ LABOR UND TECHNOLOGIE ]</p>
@@ -312,7 +208,7 @@ const clientLogos = [
           der Ergebnisse.
         </p>
       </div>
-      <div class="flex flex-col">
+      <div class="hidden md:flex flex-col">
         <!-- Fotka vyplní výšku sloupce (ořez object-cover) -->
         <div class="border border-brand-black flex flex-col flex-1 min-h-0">
           <img
@@ -332,20 +228,20 @@ const clientLogos = [
   </section>
 
   <!-- PŘÍPADOVÉ STUDIE -->
-  <section class="desktop-gutter-x py-24 max-w-7xl mx-auto">
-    <div class="flex justify-between items-end mb-12">
+  <section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto">
+    <div class="flex justify-between items-end mb-8 md:mb-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ FALLSTUDIEN ]</p>
         <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Was die<br/>Messung zeigte<span style="color:#2D62FC">.</span></h2>
       </div>
-      <a href="/de/fallstudien" class="font-mono text-xs tracking-widest border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
+      <a href="/de/fallstudien" class="tap-44 font-mono text-xs tracking-widest border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
         ALLE FALLSTUDIEN →
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-black/10 border border-brand-black/10">
+    <div class="cs-swipe flex md:grid md:grid-cols-3 gap-px bg-brand-black/10 border border-brand-black/10 overflow-x-auto md:overflow-visible snap-x snap-mandatory">
       {homeStudies.map(study => (
-        <a href={study.href} class="group bg-brand-white p-8 flex flex-col hover:bg-brand-black transition-colors">
+        <a href={study.href} class="group bg-brand-white p-6 md:p-8 flex flex-col shrink-0 w-[82%] md:w-auto snap-start hover:bg-brand-black transition-colors">
           <div class="flex justify-between items-start gap-3 mb-6">
             <span class="font-mono text-xs text-brand-black/60 group-hover:text-brand-white/70 border border-brand-black/20 group-hover:border-brand-white/50 px-2 py-0.5 transition-colors">{study.category}</span>
           </div>
@@ -361,13 +257,13 @@ const clientLogos = [
   </section>
 
   <!-- JAK TO U NÁS FUNGUJE -->
-  <section class="desktop-gutter-x py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
-    <div class="flex flex-col items-start gap-6 md:flex-row md:justify-between md:items-end mb-12">
+  <section class="desktop-gutter-x py-16 md:py-24 border-t border-brand-black/10 max-w-7xl mx-auto">
+    <div class="flex flex-col items-start gap-6 md:flex-row md:justify-between md:items-end mb-8 md:mb-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ ABLAUF DER ZUSAMMENARBEIT ]</p>
         <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Wie die<br/>Zusammenarbeit abläuft<span style="color:#2D62FC">.</span></h2>
       </div>
-      <a href="/de/leistungen/test-pakete" class="font-mono text-xs tracking-widest whitespace-nowrap border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
+      <a href="/de/leistungen/test-pakete" class="tap-44 font-mono text-xs tracking-widest whitespace-nowrap border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
         TEST-PAKETE →
       </a>
     </div>
@@ -379,10 +275,10 @@ const clientLogos = [
         { num: '04', title: 'Messung', desc: 'Wir testen im Labor oder direkt im Feld. Wir achten auf einen korrekten Ablauf und die Qualität der erfassten Daten.' },
         { num: '05', title: 'Ergebnisse und Empfehlungen', desc: 'Wir verbinden die Daten mit Beobachtungen und Aussagen der Nutzer. Sie erhalten klare Schlussfolgerungen, Prioritäten und Empfehlungen, was zu ändern ist.' },
       ].map(step => (
-        <div class="bg-brand-white p-6 md:p-8">
-          <p class="font-mono text-xs text-brand-black/60 mb-6">{step.num}</p>
-          <h3 class="font-display text-base font-bold mb-3 whitespace-nowrap">{step.title}</h3>
-          <p class="text-sm text-brand-black/60 leading-relaxed">{step.desc}</p>
+        <div class="bg-brand-white px-5 py-4 md:p-8 flex items-baseline gap-4 md:block">
+          <p class="font-mono text-xs text-brand-black/60 md:mb-6">{step.num}</p>
+          <h3 class="font-display text-base font-bold md:mb-3 whitespace-nowrap">{step.title}</h3>
+          <p class="hidden md:block text-sm text-brand-black/60 leading-relaxed">{step.desc}</p>
         </div>
       ))}
     </div>
@@ -392,6 +288,11 @@ const clientLogos = [
 
   <Footer />
 </BaseLayout>
+
+<style>
+  .cs-swipe { scrollbar-width: none; }
+  .cs-swipe::-webkit-scrollbar { display: none; }
+</style>
 
 <script>
   import '../../scripts/homepage';

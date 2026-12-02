@@ -1,0 +1,190 @@
+---
+// Sekce „Co děláme“ na úvodní stránce (návrh 2026-12) — seznam služeb v řádcích místo karet.
+// Jemné linky a křížky jako v hlavičce (HomeHero), žádné černé plochy, hover = modrá linka + šipka.
+interface Props { lang?: 'cs' | 'en' | 'de' }
+const { lang = 'cs' } = Astro.props;
+
+const T = {
+  cs: {
+    eyebrow: '[ NAŠE SLUŽBY ]',
+    h2: 'Co děláme',
+    intro: 'Pomáháme zjistit, kde web, aplikace nebo komunikace lidem komplikuje cestu. Problém změříme, vysvětlíme jeho příčinu a doporučíme, co upravit jako první.',
+    qLabel: 'ODPOVÍ NA',
+    outLabel: 'DOSTANETE',
+    featured: 'DOPORUČENÝ ZAČÁTEK',
+    items: [
+      {
+        title: 'UX audit',
+        q: 'Proč lidé nedokončí objednávku nebo poptávku?',
+        desc: 'Projdeme web, e-shop nebo aplikaci očima uživatele a najdeme místa, kde lidé tápou, přehlédnou důležitou informaci nebo odejdou.',
+        out: 'Seznam úprav seřazený podle priority',
+        href: '/sluzby/ux-audit',
+        featured: true,
+      },
+      {
+        title: 'Testování uživatelů',
+        q: 'Zvládnou to lidé bez vaší pomoci?',
+        desc: 'Reálným uživatelům dáme konkrétní úkoly a sledujeme, zda je splní. Uvidíte, kde se ztrácejí, čemu nerozumějí a proč odcházejí.',
+        out: 'Úspěšnost úkolů a návrhy změn',
+        href: '/sluzby/testovani-uzivatelu',
+      },
+      {
+        title: 'Eye tracking',
+        q: 'Všimnou si lidé toho, co mají?',
+        desc: 'Změříme, kam se lidé skutečně dívají: čeho si všimnou, co přehlédnou a jestli je důležitý obsah vede správným směrem.',
+        out: 'Heatmapy, dráha pohledu, čas do prvního pohledu',
+        href: '/sluzby/eye-tracking',
+      },
+      {
+        title: 'Terénní měření',
+        q: 'Co zákazník vidí v prodejně nebo na stadionu?',
+        desc: 'Mobilní eye-trackingové brýle ukážou chování tam, kde se lidé rozhodují: v prodejně, showroomu, na akci nebo u fyzického produktu.',
+        out: 'Záznam pohledu z reálného prostředí',
+        href: '/sluzby/terenni-mereni',
+      },
+      {
+        title: 'UX výzkum',
+        q: 'Nevíte, proč to nefunguje, ani kde začít?',
+        desc: 'Když jedna metoda nestačí. Propojíme rozhovory, pozorování, testování a měření reakcí a zjistíme, proč se lidé rozhodují právě takhle.',
+        out: 'Podklady k rozhodnutí podle skutečných potřeb',
+        href: '/sluzby/ux-vyzkum',
+      },
+    ],
+    help: { lead: 'Nevíte, co vybrat?', text: 'Testovací balíčky: od rychlé kontroly po výzkum do hloubky.' },
+    btn: { label: 'POROVNAT BALÍČKY →', href: '/sluzby/testovaci-balicky' },
+    cases: { label: 'CO MĚŘENÍ ODHALILA →', href: '/pripadove-studie' },
+  },
+  en: {
+    eyebrow: '[ OUR SERVICES ]',
+    h2: 'What we do',
+    intro: "We help you find where a website, app or communication complicates people's journey. We measure the problem, explain its cause and recommend what to fix first.",
+    qLabel: 'ANSWERS',
+    outLabel: 'YOU GET',
+    featured: 'RECOMMENDED START',
+    items: [
+      { title: 'UX Audit', q: "Why don't people finish their order or enquiry?", desc: "We go through your website, e-shop or app with a user's eyes and find the places where people hesitate, overlook important information or leave.", out: 'A list of fixes sorted by priority', href: '/en/services/ux-audit', featured: true },
+      { title: 'User Testing', q: 'Can people do it without your help?', desc: "We give real users concrete tasks and watch whether they complete them. You'll see where they get lost, what they don't understand and why they leave.", out: 'Task success rates and suggested changes', href: '/en/services/user-testing' },
+      { title: 'Eye Tracking', q: 'Do people notice what they should?', desc: 'We measure where people really look: what they notice, what they overlook and whether important content leads them the right way.', out: 'Heatmaps, gaze paths, time to first fixation', href: '/en/services/eye-tracking' },
+      { title: 'Field Research', q: 'What does a customer see in a store or at a stadium?', desc: 'Mobile eye-tracking glasses show behaviour where people decide: in the store, showroom, at an event or with a physical product.', out: 'Gaze recordings from the real environment', href: '/en/services/field-research' },
+      { title: 'UX Research', q: "Not sure why it isn't working, or where to start?", desc: "When one method isn't enough. We combine interviews, observation, testing and reaction measurement to find out why people decide the way they do.", out: 'Decision input based on real user needs', href: '/en/services/ux-research' },
+    ],
+    help: { lead: 'Not sure what to choose?', text: 'Test packages: from a quick check to in-depth research.' },
+    btn: { label: 'COMPARE PACKAGES →', href: '/en/services/test-packages' },
+    cases: { label: 'WHAT MEASUREMENTS REVEALED →', href: '/en/case-studies' },
+  },
+  de: {
+    eyebrow: '[ UNSERE LEISTUNGEN ]',
+    h2: 'Was wir tun',
+    intro: 'Wir helfen herauszufinden, wo eine Website, App oder Kommunikation Menschen den Weg erschwert. Wir messen das Problem, erklären seine Ursache und empfehlen, was zuerst zu ändern ist.',
+    qLabel: 'BEANTWORTET',
+    outLabel: 'SIE ERHALTEN',
+    featured: 'EMPFOHLENER EINSTIEG',
+    items: [
+      { title: 'UX-Audit', q: 'Warum schließen Menschen Bestellung oder Anfrage nicht ab?', desc: 'Wir durchlaufen Website, Onlineshop oder App mit den Augen der Nutzer und finden Stellen, an denen Menschen zögern, Wichtiges übersehen oder abspringen.', out: 'Nach Priorität geordnete Liste von Anpassungen', href: '/de/leistungen/ux-audit', featured: true },
+      { title: 'Nutzertests', q: 'Schaffen es Menschen ohne Ihre Hilfe?', desc: 'Wir geben echten Nutzern konkrete Aufgaben und beobachten, ob sie sie lösen. Sie sehen, wo sie sich verlieren, was sie nicht verstehen und warum sie abspringen.', out: 'Erfolgsquote der Aufgaben und Änderungsvorschläge', href: '/de/leistungen/nutzertests' },
+      { title: 'Eye Tracking', q: 'Bemerken Menschen, was sie sollen?', desc: 'Wir messen, wohin Menschen wirklich schauen: was ihnen auffällt, was sie übersehen und ob wichtiger Inhalt sie richtig lenkt.', out: 'Heatmaps, Blickpfade, Zeit bis zur ersten Fixation', href: '/de/leistungen/eye-tracking' },
+      { title: 'Feldforschung', q: 'Was sieht der Kunde im Geschäft oder im Stadion?', desc: 'Mobile Eye-Tracking-Brillen zeigen das Verhalten dort, wo Menschen entscheiden: im Geschäft, im Showroom, auf Veranstaltungen oder am physischen Produkt.', out: 'Blickaufzeichnung aus der realen Umgebung', href: '/de/leistungen/feldforschung' },
+      { title: 'UX-Forschung', q: 'Unklar, warum es nicht funktioniert und wo Sie anfangen sollen?', desc: 'Wenn eine Methode nicht reicht. Wir verbinden Interviews, Beobachtung, Tests und Reaktionsmessung und finden heraus, warum Menschen so entscheiden.', out: 'Entscheidungsgrundlagen nach echten Nutzerbedürfnissen', href: '/de/leistungen/ux-forschung' },
+    ],
+    help: { lead: 'Unsicher, was passt?', text: 'Test-Pakete: von der schnellen Kontrolle bis zur Tiefenforschung.' },
+    btn: { label: 'PAKETE VERGLEICHEN →', href: '/de/leistungen/test-pakete' },
+    cases: { label: 'WAS MESSUNGEN ZEIGTEN →', href: '/de/fallstudien' },
+  },
+}[lang];
+---
+
+<section class="desktop-gutter-x py-16 md:py-24 max-w-7xl mx-auto" aria-labelledby="sluzby-h2">
+  <div class="mb-8 md:mb-12 max-w-3xl">
+    <div>
+      <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">{T.eyebrow}</p>
+      <h2 id="sluzby-h2" class="font-display text-4xl md:text-5xl font-bold leading-tight mb-6">{T.h2}<span style="color:#2D62FC">.</span></h2>
+      <p class="text-sm text-brand-black/60 leading-relaxed max-w-2xl">{T.intro}</p>
+    </div>
+  </div>
+
+  <ol class="svc-list relative border-t border-brand-black/15">
+    <span class="svc-cross" style="left:0; top:0;" aria-hidden="true"></span>
+    <span class="svc-cross" style="left:100%; top:0;" aria-hidden="true"></span>
+    {T.items.map((s, i) => (
+      <li class="relative border-b border-brand-black/15">
+        <a href={s.href} class="svc-row group">
+          <span class="svc-num font-mono text-xs text-brand-black/60">{String(i + 1).padStart(2, '0')}</span>
+          <div class="svc-head">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <h3 class="font-display text-2xl md:text-3xl font-bold leading-tight">{s.title}</h3>
+              {s.featured && <span class="svc-flag font-mono">{T.featured}</span>}
+            </div>
+            <p class="svc-q font-display text-base text-brand-black/75 leading-snug mt-2"><span class="sr-only">{T.qLabel}: </span>{s.q}</p>
+          </div>
+          <div class="svc-body">
+            <p class="hidden md:block text-sm text-brand-black/60 leading-relaxed">{s.desc}</p>
+            <p class="font-mono text-xs tracking-wide text-brand-black/80 mt-1 md:mt-4"><span class="text-brand-black/65 tracking-widest">{T.outLabel} ·</span> {s.out}</p>
+          </div>
+          <span class="svc-arrow font-mono" aria-hidden="true">→</span>
+        </a>
+        <span class="svc-cross" style="left:0; top:100%;" aria-hidden="true"></span>
+        <span class="svc-cross" style="left:100%; top:100%;" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-8 md:mt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <p class="text-sm text-brand-black/70 leading-relaxed"><strong class="font-semibold text-brand-black">{T.help.lead}</strong> {T.help.text}</p>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-4 shrink-0">
+      <a href={T.btn.href} class="inline-flex items-center min-h-[44px] px-5 border border-brand-black font-mono text-xs tracking-widest hover:bg-brand-black hover:text-brand-white transition-colors duration-200">{T.btn.label}</a>
+      <a href={T.cases.href} class="seg-link inline-flex items-center min-h-[44px] font-mono text-xs tracking-widest">{T.cases.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "num num" "head arrow" "body body";
+    gap: 0.5rem 1rem;
+    padding: 1.5rem 0;
+    position: relative;
+  }
+  .svc-num { grid-area: num; }
+  .svc-head { grid-area: head; }
+  .svc-body { grid-area: body; }
+  .svc-arrow { grid-area: arrow; }
+  @media (min-width: 1024px) {
+    .svc-row {
+      grid-template-columns: 2.25rem minmax(0, 5fr) minmax(0, 6fr) 3rem;
+      grid-template-areas: "num head body arrow";
+      gap: 0 2rem;
+      padding: 2rem 0;
+      align-items: start;
+    }
+    .svc-num { padding-top: 0.6rem; }
+  }
+  /* modrá linka zespodu při najetí */
+  .svc-row::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: #2D62FC; transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .svc-row:hover::after, .svc-row:focus-visible::after { transform: scaleX(1); }
+  .svc-row:focus-visible { outline: 2px solid #2D62FC; outline-offset: 4px; }
+  .svc-arrow {
+    width: 2.75rem; height: 2.75rem; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(10,10,10,0.2); border-radius: 999px; font-size: 0.875rem;
+    transition: border-color 0.2s, color 0.2s, transform 0.25s;
+  }
+  .svc-row:hover .svc-arrow { border-color: #2D62FC; color: #2D62FC; transform: translateX(4px); }
+  .svc-flag {
+    display: inline-block; padding: 0.15rem 0.4rem;
+    font-size: 11px; letter-spacing: 0.1em; font-weight: 500;
+    color: #2D62FC; border: 1px solid rgba(45,98,252,0.4);
+  }
+  /* křížky v průsečících — stejné jako v hlavičce */
+  .svc-cross {
+    position: absolute; width: 14px; height: 14px; transform: translate(-50%, -50%); pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(rgba(10,10,10,0.28), rgba(10,10,10,0.28)) center/14px 1px no-repeat,
+      linear-gradient(rgba(10,10,10,0.28), rgba(10,10,10,0.28)) center/1px 14px no-repeat;
+  }
+  @media (max-width: 1023px) { .svc-cross { display: none; } }
+</style>
