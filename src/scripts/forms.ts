@@ -13,6 +13,13 @@ export const FORMS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx3k2PhzX
  */
 export function submitForm(data: Record<string, string>): boolean {
   if (!FORMS_ENDPOINT) return false;
+  // Příznak pro měření: BaseLayout ho na další stránce převede na dataLayer
+  // událost lead_submit (GTM → GA4 generate_lead). Osobní údaje se neukládají.
+  try {
+    sessionStorage.setItem('uxmind-lead', JSON.stringify({
+      form: data.form || '', service: data.service || data.study || '', lang: data.lang || '',
+    }));
+  } catch { /* měření nesmí shodit formulář */ }
   const body = new URLSearchParams(data).toString();
   try {
     if (navigator.sendBeacon) {
@@ -31,6 +38,23 @@ export function submitForm(data: Record<string, string>): boolean {
     /* nikdy nesmí shodit odeslání formuláře na frontendu */
     return false;
   }
+}
+
+/**
+ * Okamžité odeslání lead_submit do dataLayeru pro formuláře, které nepřesměrovávají
+ * (žádost o studii). Spotřebuje příznak ze submitForm, takže se nezapočte dvakrát.
+ */
+export function trackLeadNow(): void {
+  try {
+    const raw = sessionStorage.getItem('uxmind-lead');
+    if (!raw) return;
+    sessionStorage.removeItem('uxmind-lead');
+    const d = JSON.parse(raw);
+    const w = window as unknown as { dataLayer?: unknown[] };
+    (w.dataLayer = w.dataLayer || []).push({
+      event: 'lead_submit', lead_form: d.form || '', lead_service: d.service || '', lead_lang: d.lang || '',
+    });
+  } catch { /* měření nesmí shodit formulář */ }
 }
 
 // ── Ochrana proti botům bez CAPTCHA ─────────────────────────────

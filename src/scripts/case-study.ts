@@ -2,7 +2,7 @@
 // rostoucí sloupce grafů a count-up hlavní statistiky. Respektuje prefers-reduced-motion;
 // bez JS zůstává vše viditelné (reveal se aktivuje až třídou na <body>).
 
-import { submitForm, armForm, botSignals } from './forms';
+import { submitForm, armForm, botSignals, trackLeadNow } from './forms';
 
 // Žádost o kompletní studii: uloží lead (Google Sheet přes Apps Script) a otevře PDF studie.
 (function () {
@@ -46,6 +46,7 @@ import { submitForm, armForm, botSignals } from './forms';
         ...botSignals(form),
       });
 
+      trackLeadNow();
       window.open(pdf, '_blank', 'noopener');
       const done = form.querySelector('.study-request-done');
       done?.querySelector<HTMLAnchorElement>('.study-pdf-link')?.setAttribute('href', pdf);

@@ -227,8 +227,28 @@ const jsonLd = {
       } catch (e) {}
       gtag('js', new Date());
     </script>
-    <!-- Google Tag Manager (načítá se po nastavení Consent Mode v2 defaultů výše) -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <!-- Měření: interní provoz + odeslaný formulář (před GTM, aby to GTM vidělo hned) -->
+    <script is:inline>
+      try {
+        // Interní provoz: tým si jednou otevře uxmind.cz/?internal=1 (zrušení ?internal=0).
+        // GTM pak posílá traffic_type=internal a GA4 filtr „Interní provoz" tyto hity vyřadí.
+        var __q = new URLSearchParams(location.search).get('internal');
+        if (__q === '1') localStorage.setItem('uxmind-internal', '1');
+        if (__q === '0') localStorage.removeItem('uxmind-internal');
+        if (localStorage.getItem('uxmind-internal') === '1') dataLayer.push({ traffic_type: 'internal' });
+        // Lead: forms.ts po skutečném odeslání uloží příznak, tady ho na další stránce
+        // (děkovací) převedeme na událost lead_submit a smažeme – reload ji nezdvojí.
+        var __l = sessionStorage.getItem('uxmind-lead');
+        if (__l) {
+          sessionStorage.removeItem('uxmind-lead');
+          var __d = JSON.parse(__l);
+          dataLayer.push({ event: 'lead_submit', lead_form: __d.form || '', lead_service: __d.service || '', lead_lang: __d.lang || '' });
+        }
+      } catch (e) {}
+    </script>
+    <!-- Google Tag Manager (načítá se po nastavení Consent Mode v2 defaultů výše).
+         Jen na produkční doméně – localhost a náhledy GitHub Pages do GA4 neposílají nic. -->
+    <script is:inline>if (/(^|\.)uxmind\.cz$/.test(location.hostname)) (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
