@@ -139,7 +139,7 @@ const pageSchema = [
       </div>
 
       <!-- 2 · Info pás -->
-      <div class="reveal mb-24 grid grid-cols-2 md:grid-cols-4 gap-px bg-brand-black/10 border border-brand-black/10">
+      <div class:list={["reveal grid grid-cols-2 md:grid-cols-4 gap-px bg-brand-black/10 border border-brand-black/10", segment.reference?.length ? "mb-12" : "mb-24"]}>
         {segment.infoPas.map(([k, v]) => (
           <div class="bg-brand-white p-5">
             <p class="font-mono text-[10px] text-brand-black/60 tracking-widest mb-1">{k}</p>
@@ -147,6 +147,17 @@ const pageSchema = [
           </div>
         ))}
       </div>
+
+      <!-- 2b · Spolupracovali jsme s (loga klientů z oboru, nad blokem Co ověříme) -->
+      {segment.reference && segment.reference.length > 0 && (
+        <div class="reveal mb-24 flex flex-wrap items-center gap-x-10 gap-y-4 border-y border-brand-black/10 py-6">
+          <p class="font-mono text-xs text-brand-black/60 tracking-widest">[ SPOLUPRACOVALI JSME S ]</p>
+          {segment.reference.map((r) => (
+            <img src={`${base}${r.logo}`} alt={r.nazev} title={r.nazev} width={r.w} height={r.h} loading="lazy" decoding="async"
+              class="select-none" style={`height:${r.dh || 36}px; width:auto; max-width:180px; object-fit:contain; filter:grayscale(1); opacity:.65;`} />
+          ))}
+        </div>
+      )}
 
       <!-- 3 · Co měříme -->
       {segment.moderni ? (
@@ -320,16 +331,6 @@ const pageSchema = [
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-
-        {segment.reference && segment.reference.length > 0 && (
-          <div class="mb-12 flex flex-wrap items-center gap-x-10 gap-y-4 border-y border-brand-black/10 py-6">
-            <p class="font-mono text-xs text-brand-black/60 tracking-widest">[ SPOLUPRACOVALI JSME S ]</p>
-            {segment.reference.map((r) => (
-              <img src={`${base}${r.logo}`} alt={r.nazev} title={r.nazev} width={r.w} height={r.h} loading="lazy" decoding="async"
-                class="select-none" style={`height:${r.dh || 36}px; width:auto; max-width:180px; object-fit:contain; filter:grayscale(1); opacity:.65;`} />
             ))}
           </div>
         )}

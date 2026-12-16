@@ -318,6 +318,7 @@ export const segmenty: Segment[] = [
       'Konkrétní doporučení a společné předání výsledků',
     ],
     reference: [
+      { nazev: 'Škoda Auto', logo: '/logos/skoda.webp', w: 1920, h: 630, dh: 32 },
       { nazev: 'TEXO Plus', logo: '/logos/texopluslogo.webp', w: 216, h: 46 },
       { nazev: 'Destinační společnost Hradecko', logo: '/logos/hradecko.webp', w: 480, h: 253, dh: 40 },
     ],
@@ -496,6 +497,7 @@ export const segmenty: Segment[] = [
       'Konkrétní doporučení pro umístění, kreativní zpracování nebo provoz stadionu',
       'Srozumitelné předání výsledků pro klub, sponzora nebo agenturu',
     ],
+    reference: [{ nazev: 'FC Hradec Králové', logo: '/logos/fchk.webp', w: 800, h: 800, dh: 48 }],
     dukazy: [
       {
         typ: 'vlastni',
@@ -794,6 +796,7 @@ export const segmenty: Segment[] = [
       'Výpočet vybraných metrik, pokud je součástí zadání',
       'Konzultaci interpretace a transparentně popsané limity',
     ],
+    reference: [{ nazev: 'Univerzita Hradec Králové', logo: '/logos/uhk.svg', w: 157, h: 37, dh: 34 }],
     dukazy: [
       {
         typ: 'vlastni',
