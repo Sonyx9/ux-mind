@@ -1,0 +1,78 @@
+---
+// Tři krátké smyčky z průchodu odborníka na telefonu. Bez zvuku, stahují se až při posunutí na ně,
+// jdou zastavit a při omezeném pohybu v systému se samy nespustí.
+const smycky = [
+  {
+    f: 'hradecko-mobil-spodni-lista',
+    stitek: 'CO FUNGOVALO',
+    nadpis: 'Spodní lišta po ruce',
+    text: 'Mezi hlavními částmi webu se odborník přepínal jedním klepnutím palce.',
+    popis: 'Záznam telefonu: klepnutí ve spodní liště postupně otevírají stránky Akce, Pobyt, Akce, Zážitky a Pobyt.',
+  },
+  {
+    f: 'hradecko-mobil-menu',
+    stitek: 'NÁLEZ · NÍZKÁ ZÁVAŽNOST',
+    nadpis: 'Nabídka mimo dosah palce',
+    text: 'Hlavní nabídka se otevírá vpravo nahoře. Palec tam nedosáhne a je potřeba druhá ruka.',
+    popis: 'Záznam telefonu: klepnutí vpravo nahoře otevře nabídku, rozbalí se její dvě položky a další klepnutí otevře kalendář akcí.',
+  },
+  {
+    f: 'hradecko-mobil-radek-odkazu',
+    stitek: 'NÁLEZ · STŘEDNÍ ZÁVAŽNOST',
+    nadpis: 'Odkazy schované za okrajem',
+    text: 'Řádek odkazů nebyl vidět celý. Zbytek se ukázal až po posunutí do strany.',
+    popis: 'Záznam telefonu: prst posouvá řádek odkazů pod úvodní fotografií do stran, aby se ukázaly další položky.',
+  },
+];
+---
+<div class="reveal">
+  <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ Z PRŮCHODU ODBORNÍKA NA TELEFONU ]</p>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    {smycky.map((s) => (
+      <figure class="grid grid-cols-2 gap-4 items-start sm:block">
+        <div class="relative border border-brand-black/20">
+          <video class="hk-smycka block w-full h-auto" width="400" height="714" muted loop playsinline preload="none" poster={`/images/hradecko/${s.f}.webp`} aria-label={s.popis}>
+            <source src={`/images/hradecko/${s.f}.mp4`} type="video/mp4" />
+          </video>
+          <button type="button" class="hk-smycka-tlacitko absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center bg-brand-black text-brand-white border border-brand-white/60" aria-label={`Přehrát ukázku: ${s.nadpis}`} data-nazev={s.nadpis}>
+            <svg class="hk-hraje hidden" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>
+            <svg class="hk-stoji" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+          </button>
+        </div>
+        <figcaption class="sm:mt-3">
+          <p class="font-mono text-[11px] text-brand-black/60 tracking-wider mb-1.5">{s.stitek}</p>
+          <p class="font-display font-bold leading-snug mb-1.5">{s.nadpis}</p>
+          <p class="text-sm text-brand-black/70 leading-relaxed">{s.text}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <p class="font-mono text-[11px] text-brand-black/60 leading-relaxed mt-6">Návrh Hradecko.cz, záznam z 30. 11. 2026. Ukázky jsou zkrácené a bez zvuku. Modrý kroužek ukazuje dotyk.</p>
+</div>
+
+<script>
+  const klid = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videa = document.querySelectorAll<HTMLVideoElement>('video.hk-smycka');
+  const sledovani = new IntersectionObserver((zaznamy) => {
+    for (const z of zaznamy) {
+      const v = z.target as HTMLVideoElement;
+      if (!z.isIntersecting) v.pause();
+      else if (!klid && v.dataset.zastaveno !== '1') v.play().catch(() => {});
+    }
+  }, { threshold: 0.4 });
+  videa.forEach((v) => {
+    const t = v.parentElement!.querySelector<HTMLButtonElement>('.hk-smycka-tlacitko')!;
+    const stav = () => {
+      t.querySelector('.hk-hraje')!.classList.toggle('hidden', v.paused);
+      t.querySelector('.hk-stoji')!.classList.toggle('hidden', !v.paused);
+      t.setAttribute('aria-label', `${v.paused ? 'Přehrát' : 'Zastavit'} ukázku: ${t.dataset.nazev}`);
+    };
+    v.addEventListener('play', stav);
+    v.addEventListener('pause', stav);
+    t.addEventListener('click', () => {
+      if (v.paused) { v.dataset.zastaveno = ''; v.play().catch(() => {}); }
+      else { v.dataset.zastaveno = '1'; v.pause(); }
+    });
+    sledovani.observe(v);
+  });
+</script>

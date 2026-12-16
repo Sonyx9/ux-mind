@@ -21,8 +21,9 @@ const { tag, posts } = Astro.props;
 ---
 
 <BaseLayout
-  title={`Blog — ${tag}`}
+  title={`Články — ${tag}`}
   description={`Články na téma ${tag}: UX výzkum, eye tracking, testování uživatelů a design.`}
+  hreflang={false}
 >
   <Navbar />
 

@@ -150,17 +150,21 @@ rect.viz-bar {
 .prose h1 { @apply text-4xl font-bold font-display mb-6 mt-10 leading-tight; }
 .prose h2 { @apply text-3xl font-bold font-display mb-4 mt-8 leading-tight; }
 .prose h3 { @apply text-2xl font-semibold font-display mb-3 mt-6; }
-.prose p { @apply text-lg leading-relaxed mb-6 text-brand-black/80; }
-.prose ul { @apply list-disc list-outside ml-6 mb-6 space-y-2; }
+.prose p:not(.viz p) { @apply text-lg leading-relaxed mb-6 text-brand-black/80; }
+.prose ul:not(.viz ul) { @apply list-disc list-outside ml-6 mb-6 space-y-2; }
 .prose ol { @apply list-decimal list-outside ml-6 mb-6 space-y-2; }
-.prose li { @apply text-lg text-brand-black/80; }
-.prose a { @apply underline hover:text-brand-accent transition-colors; }
+.prose li:not(.viz li) { @apply text-lg text-brand-black/80; }
+.prose a:not(.viz a) { @apply underline hover:text-brand-accent transition-colors; }
 .prose blockquote { @apply border-l-4 border-brand-black pl-6 italic text-xl my-8; }
 .prose code { @apply font-mono text-sm bg-black/5 px-1.5 py-0.5 rounded; }
 .prose pre { @apply font-mono text-sm bg-brand-black text-brand-white p-6 rounded-none overflow-x-auto my-8; }
 .prose img { @apply w-full my-8; }
 .prose hr { @apply border-brand-black/20 my-12; }
 .prose strong { @apply font-semibold; }
+.prose table { @apply w-full my-8 text-base border-collapse; }
+.prose thead th { @apply text-left font-mono text-xs tracking-widest uppercase text-brand-black/60 font-normal py-3 pr-4 border-b border-brand-black; }
+.prose tbody td { @apply py-3 pr-4 align-top text-brand-black/80 border-b border-brand-black/10; }
+.prose tbody td:first-child { @apply font-semibold text-brand-black w-2/5; }
 
 /* Textové pole formuláře žádosti o studii (na tmavém pozadí) */
 .study-input {

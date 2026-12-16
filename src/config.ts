@@ -19,3 +19,9 @@ export const features = {
    */
   studyDownloads: false,
 } as const;
+
+/**
+ * Blog (/blog, v menu „Studie ▾ → Články“). Spuštění: BLOG_LIVE = true + přejmenovat src/pages/_blog → src/pages/blog.
+ * Zapnout až s prvním skutečným článkem – zástupné články mají draft: true.
+ */
+export const BLOG_LIVE = true;

@@ -11,8 +11,9 @@ const allTags = [...new Set(allPosts.flatMap(p => p.data.tags))];
 ---
 
 <BaseLayout
-  title="Blog"
-  description="UX MIND Blog — články o UX výzkumu, eye trackingu, testování uživatelů a designu."
+  title="Články"
+  description="Články UX MIND o UX výzkumu, eye trackingu, testování uživatelů a přístupnosti webu. Poznatky z měření a posouzení, které umíme doložit."
+  hreflang={false}
 >
   <Navbar />
 
@@ -20,10 +21,11 @@ const allTags = [...new Set(allPosts.flatMap(p => p.data.tags))];
     <div class="max-w-7xl mx-auto px-6">
 
       <div class="mb-16">
-        <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-4">[ BLOG ]</p>
+        <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-4">[ ČLÁNKY ]</p>
         <h1 class="font-display font-bold leading-none tracking-tighter" style="font-size: clamp(3rem, 9vw, 8rem);">
-          ZNALOSTI<br/>ZDARMA.
+          PSÁNO<br/>Z DAT<span style="color:#2D62FC">.</span>
         </h1>
+        <p class="text-xl text-brand-black/60 max-w-3xl leading-relaxed mt-8">Poznatky z měření, posouzení a výzkumu. Co se dá doložit, dokládáme.</p>
       </div>
 
       <!-- Tags filter -->
@@ -56,7 +58,7 @@ const allTags = [...new Set(allPosts.flatMap(p => p.data.tags))];
             <div class="p-10 flex flex-col justify-between">
               <div>
                 <div class="flex gap-2 mb-4">
-                  <span class="font-mono text-xs border border-brand-black/20 px-2 py-0.5 text-brand-black/60">FEATURED</span>
+                  <span class="font-mono text-xs border border-brand-black/20 px-2 py-0.5 text-brand-black/60">DOPORUČUJEME</span>
                   {allPosts[0].data.tags.slice(0,2).map((tag: string) => (
                     <span class="font-mono text-xs text-brand-black/60">{tag}</span>
                   ))}

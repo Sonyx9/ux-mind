@@ -1,0 +1,66 @@
+---
+// Obrazovky z projektu v UX vieweru s vyznačenými místy: dvě z počítače, tři z telefonu.
+// U každé je uvedený zdroj (odborník, podnět AI, měření). Zdroje nezaměňovat.
+const pocitac = [
+  {
+    img: 'hradecko-turisticke-cile-historie-pocitac', w: 1440, h: 1400,
+    stitek: 'HRADECKO.CZ · NÁLEZ ODBORNÍKA · VYSOKÁ ZÁVAŽNOST',
+    nadpis: 'V Zážitcích nebylo poznat, kde návštěvník je',
+    text: 'Zvolená byla Historie a památky (2), nadpis i cesta nad ním (1) ale zůstaly stejné jako u všech turistických cílů.',
+    alt: 'Návrh stránky Turistické cíle na počítači. Rámeček 1 vyznačuje nadpis Turistické cíle, rámeček 2 zaškrtnutý filtr historie a památky pod ním.',
+  },
+  {
+    img: 'bila-vez-oteviraci-doba-pocitac', w: 1440, h: 1400,
+    stitek: 'BÍLÁ VĚŽ · NÁLEZ ODBORNÍKA · STŘEDNÍ ZÁVAŽNOST',
+    nadpis: 'Otevírací doba ano, cena vstupného ne',
+    text: 'Dnešní otevírací doba (1) byla hned na úvodní stránce. Cenu vstupenky a odkaz na nákup tu odborník postrádal.',
+    alt: 'Návrh úvodní stránky Bílé věže na počítači. Rámeček 1 vyznačuje blok s otevírací dobou 9:00 až 18:00, cena vstupného v něm není.',
+  },
+];
+const telefon = [
+  {
+    img: 'hkinfo-oteviraci-doba-telefon',
+    stitek: 'HKINFO.CZ · PODNĚT AI',
+    nadpis: 'Otevřeno, i když bylo zavřeno',
+    text: 'Položka Otevřeno (1) byla stálý odkaz na otevírací dobu. Blok pod ní přitom hlásil Dnes zavřeno (2).',
+    alt: 'Výřez návrhu HKinfo.cz na telefonu. Rámeček 1 vyznačuje položku Otevřeno ve spodní liště, rámeček 2 údaj Dnes zavřeno v bloku otevírací doby.',
+  },
+];
+---
+<div class="reveal">
+  <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ VYZNAČENÁ MÍSTA V NÁVRZÍCH ]</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
+    {pocitac.map((o) => (
+      <figure>
+        <a href={`/images/hradecko/${o.img}.webp`} target="_blank" rel="noopener" class="block border border-brand-black/20" aria-label={`Zvětšit: ${o.nadpis}`}>
+          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} width={o.w} height={o.h} loading="lazy" decoding="async" class="w-full h-auto" />
+        </a>
+        <figcaption class="mt-3">
+          <p class="font-mono text-[11px] text-brand-black/60 tracking-wider mb-1.5">{o.stitek}</p>
+          <p class="font-display font-bold leading-snug mb-1.5">{o.nadpis}</p>
+          <p class="text-sm text-brand-black/70 leading-relaxed">{o.text}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
+    {telefon.map((o) => (
+      <figure class="grid grid-cols-2 gap-4 items-start sm:block">
+        <a href={`/images/hradecko/${o.img}.webp`} target="_blank" rel="noopener" class="block border border-brand-black/20" aria-label={`Zvětšit: ${o.nadpis}`}>
+          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} width="640" height="1304" loading="lazy" decoding="async" class="w-full h-auto" />
+        </a>
+        <figcaption class="sm:mt-3">
+          <p class="font-mono text-[11px] text-brand-black/60 tracking-wider mb-1.5">{o.stitek}</p>
+          <p class="font-display font-bold leading-snug mb-1.5">{o.nadpis}</p>
+          <p class="text-sm text-brand-black/70 leading-relaxed">{o.text}</p>
+        </figcaption>
+      </figure>
+    ))}
+    <a href="/blog/pristupnost-webu" class="sm:col-span-2 self-start border border-brand-black/10 p-6 hover:bg-brand-black hover:text-brand-white transition-colors group">
+      <p class="font-mono text-[11px] tracking-wider text-brand-black/60 group-hover:text-brand-white/70 mb-1.5">PŘÍSTUPNOST · 49 STROJOVÝCH NÁLEZŮ</p>
+      <p class="font-display font-bold leading-snug mb-1.5">Kontrast 1,56 : 1 a chat přes tlačítko Zavolat</p>
+      <p class="text-sm text-brand-black/70 group-hover:text-brand-white/80 leading-relaxed">Obrazovky k přístupnosti a co v návrhu webu zkontrolovat, rozebíráme v článku o přístupnosti webu →</p>
+    </a>
+  </div>
+  <p class="font-mono text-[11px] text-brand-black/60 leading-relaxed mt-6">Prototypy v testované podobě z konce listopadu 2026. Podněty AI jsou návrhy k ověření, ne nálezy odborníka.</p>
+</div>

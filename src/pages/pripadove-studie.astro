@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 
 <BaseLayout
   title="Případové studie"
-  description="Reálná eye tracking měření s doložitelnými čísly: 40 % uchazečů nenašlo volné pozice, CTA zaznamenalo 92 % respondentů, p = 0,037. Uvádíme metodu, vzorek i limity."
+  description="Eye tracking měření i posouzení návrhů webů s doložitelnými čísly: 40 % uchazečů nenašlo volné pozice, pětinu připomínek uznal dodavatel jako chyby. Metoda, vzorek i limity."
 >
   <Navbar />
 
@@ -19,12 +19,21 @@ import Footer from '../components/Footer.astro';
           CO ODHALILO<br/>MĚŘENÍ<span style="color:#2D62FC">.</span>
         </h1>
         <p class="text-xl text-brand-black/60 max-w-3xl leading-relaxed">
-          Reálná měření, reálné vzorky. Uvádíme jen čísla, která umíme doložit primárními daty — včetně metody, velikosti vzorku a limitů.
+          Měření v laboratoři i v terénu a nezávislá posouzení návrhů. Uvádíme jen čísla, která umíme doložit, včetně metody, rozsahu a limitů.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-brand-black/10">
         {[
+          {
+            category: "Destinační společnost Hradecko · návrhy webů",
+            href: "/pripadove-studie/hradecko-posouzeni-navrhu-webu",
+            title: "Každou pátou připomínku dodavatel uznal jako chybu.",
+            desc: "Prototypy pěti nových webů jsme za tři dny prošli čtyřmi nezávislými pohledy: odborník, AI, strojová kontrola přístupnosti a porovnání se zadáním. Zadavatel dostal 24 požadavků na úpravy a přístupnost se do webů nově zapracovává.",
+            method: "Expertní posouzení + kontrola přístupnosti · 5 webů · 3 dny",
+            tags: ["UX audit", "Přístupnost", "Redesign webu"],
+            result: "24 požadavků na úpravy",
+          },
           {
             category: "ŠKODA AUTO · kariérní portál",
             href: "/pripadove-studie/karierni-portal-automotive",

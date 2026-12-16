@@ -6,7 +6,7 @@ excerpt: "UX audit je systematická analýza vašeho digitálního produktu. Zji
 coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
 tags: ["UX Audit", "UX Design", "Strategie"]
 featured: false
-draft: false
+draft: true
 ---
 
 UX audit je systematická analýza vašeho digitálního produktu z pohledu uživatele. Jde o strukturovaný proces, který odhaluje problémy, které uživatelé tiše snášejí — a které vás stojí konverze, zákazníky nebo reputaci.

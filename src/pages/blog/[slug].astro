@@ -31,6 +31,7 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('cs-CZ', {
   description={post.data.excerpt}
   image={post.data.coverImage}
   type="article"
+  hreflang={false}
 >
   <Navbar />
 
@@ -122,7 +123,7 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('cs-CZ', {
       <!-- Navigation -->
       <div class="mt-12 pt-8 border-t border-brand-black/10 flex justify-between items-center">
         <a href="/blog" class="font-mono text-xs tracking-widest border-b border-brand-black/20 pb-1 hover:border-brand-black transition-colors">
-          ← ZPĚT NA BLOG
+          ← VŠECHNY ČLÁNKY
         </a>
         <a href="/kontakt" class="font-mono text-xs border border-brand-black px-4 py-2 hover:bg-brand-black hover:text-brand-white transition-colors">
           DOMLUVIT SCHŮZKU →

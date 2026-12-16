@@ -6,7 +6,7 @@ excerpt: "Eye tracking je technologie, která sleduje pohyb očí uživatele. Zj
 coverImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80"
 tags: ["Eye Tracking", "UX Výzkum", "Technologie"]
 featured: true
-draft: false
+draft: true
 ---
 
 Eye tracking je technologie, která umožňuje přesně sledovat, **kam se uživatelé dívají** při interakci s digitálním nebo fyzickým produktem. V UX výzkumu se stala nepostradatelným nástrojem pro pochopení vizuálního chování uživatelů.

@@ -1,4 +1,5 @@
 import { MEDIA_PAGE_LIVE } from '../data/media';
+import { BLOG_LIVE } from '../config';
 
 export type Lang = 'cs' | 'en' | 'de';
 
@@ -70,7 +71,6 @@ const urlMap: Record<Lang, Record<string, string>> = {
     'cs-billboardy-sport-marketing': '/en/case-studies/billboards-sports-marketing',
     about: '/en/about',
     partners: '/en/partners',
-    blog: '/en/blog',
     contact: '/en/contact',
     cookies: '/en/cookie-policy',
     privacy: '/en/privacy-policy',
@@ -93,7 +93,6 @@ const urlMap: Record<Lang, Record<string, string>> = {
     'cs-billboardy-sport-marketing': '/de/fallstudien/billboards-sportmarketing',
     about: '/de/ueber-uns',
     partners: '/de/partner',
-    blog: '/de/blog',
     contact: '/de/kontakt',
     cookies: '/de/cookie-richtlinie',
     privacy: '/de/datenschutz',
@@ -216,7 +215,10 @@ export function getNavLinks(lang: Lang): NavLink[] {
   return [
     { href: urlMap[lang].services, label: t.services, children: serviceChildren },
     ...(urlMap[lang].segments ? [{ href: urlMap[lang].segments, label: t.segments ?? 'Pro koho', children: segmentChildren }] : []),
-    { href: urlMap[lang]['case-studies'], label: t['case-studies'] },
+    // CS + BLOG_LIVE: „Studie" je rozbalovací (Případové studie · Články); klik na „Studie" vede na /pripadove-studie.
+    lang === 'cs' && BLOG_LIVE
+      ? { href: urlMap[lang]['case-studies'], label: t['case-studies'], children: getStudyChildren(lang) }
+      : { href: urlMap[lang]['case-studies'], label: t['case-studies'] },
     // CS: „O nás" je rozbalovací (Tým a laboratoř · V médiích · Partneři); klik na „O nás" vede na /o-nas.
     // EN/DE: zatím beze změny (O nás a Partneři jako samostatné položky).
     ...(lang === 'cs'
@@ -226,6 +228,15 @@ export function getNavLinks(lang: Lang): NavLink[] {
           ...(urlMap[lang].partners ? [{ href: urlMap[lang].partners, label: t.partners ?? 'Partneři' }] : []),
         ]),
     { href: urlMap[lang].contact, label: t.contact },
+  ];
+}
+
+// Podpoložky „Studie" (zatím jen čeština, až po spuštění blogu – BLOG_LIVE v config.ts).
+export function getStudyChildren(lang: Lang): { href: string; label: string; desc?: string }[] {
+  if (lang !== 'cs') return [];
+  return [
+    { href: urlMap.cs['case-studies'], label: 'Případové studie', desc: 'Výsledky z měření a posouzení' },
+    { href: urlMap.cs.blog, label: 'Články', desc: 'Poznatky z UX výzkumu, eye trackingu a přístupnosti' },
   ];
 }
 
