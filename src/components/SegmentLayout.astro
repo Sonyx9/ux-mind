@@ -152,10 +152,11 @@ const pageSchema = [
       {segment.reference && segment.reference.length > 0 && (
         <div class="reveal mb-24 flex flex-wrap items-center gap-x-10 gap-y-4 border-y border-brand-black/10 py-6">
           <p class="font-mono text-xs text-brand-black/60 tracking-widest">[ SPOLUPRACOVALI JSME S ]</p>
-          {segment.reference.map((r) => (
-            <img src={`${base}${r.logo}`} alt={r.nazev} title={r.nazev} width={r.w} height={r.h} loading="lazy" decoding="async"
-              class="select-none" style={`height:${r.dh || 36}px; width:auto; max-width:180px; object-fit:contain; filter:grayscale(1); opacity:.65;`} />
-          ))}
+          {segment.reference.map((r) => {
+            const img = <img src={`${base}${r.logo}`} alt={r.nazev} title={r.odkazTitle || r.nazev} width={r.w} height={r.h} loading="lazy" decoding="async"
+              class="ref-logo select-none" style={`height:${r.dh || 36}px; width:auto; max-width:180px; object-fit:contain;`} />;
+            return r.odkaz ? <a href={`${base}${r.odkaz}`} class="ref-logo-link block" aria-label={r.odkazTitle || r.nazev}>{img}</a> : img;
+          })}
         </div>
       )}
 
@@ -435,3 +436,8 @@ const pageSchema = [
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 </BaseLayout>
+
+<style>
+  .ref-logo { filter: grayscale(1); opacity: .65; transition: filter .2s, opacity .2s; }
+  .ref-logo-link:hover .ref-logo, .ref-logo-link:focus-visible .ref-logo { filter: grayscale(0); opacity: 1; }
+</style>

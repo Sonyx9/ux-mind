@@ -65,7 +65,7 @@ export type Segment = {
   dukazUvod?: string;
   dukazy: Dukaz[];
   /** Loga klientů z oboru (pás „Spolupracovali jsme s“ v sekci Důkaz); cesta v public/ */
-  reference?: { nazev: string; logo: string; w: number; h: number; dh?: number }[];
+  reference?: { nazev: string; logo: string; w: number; h: number; dh?: number; odkaz?: string; odkazTitle?: string }[];
   /** POVINNÉ — rozlišovač značky, na každé stránce */
   hranice: { nadpis: string; text: string };
   faq: { q: string; a: string }[];
@@ -318,9 +318,9 @@ export const segmenty: Segment[] = [
       'Konkrétní doporučení a společné předání výsledků',
     ],
     reference: [
-      { nazev: 'Škoda Auto', logo: '/logos/skoda.webp', w: 1920, h: 630, dh: 32 },
+      { nazev: 'Škoda Auto', logo: '/logos/skoda.webp', w: 1920, h: 630, dh: 32, odkaz: '/pripadove-studie/karierni-portal-automotive', odkazTitle: 'Případová studie: kariérní portál ŠKODA AUTO' },
       { nazev: 'TEXO Plus', logo: '/logos/texopluslogo.webp', w: 216, h: 46 },
-      { nazev: 'Destinační společnost Hradecko', logo: '/logos/hradecko.webp', w: 480, h: 253, dh: 40 },
+      { nazev: 'Destinační společnost Hradecko', logo: '/logos/hradecko.webp', w: 480, h: 253, dh: 40, odkaz: '/pripadove-studie/hradecko-posouzeni-navrhu-webu', odkazTitle: 'Případová studie: posouzení návrhu webu Hradecko' },
     ],
     dukazy: [
       {
@@ -497,7 +497,7 @@ export const segmenty: Segment[] = [
       'Konkrétní doporučení pro umístění, kreativní zpracování nebo provoz stadionu',
       'Srozumitelné předání výsledků pro klub, sponzora nebo agenturu',
     ],
-    reference: [{ nazev: 'FC Hradec Králové', logo: '/logos/fchk.webp', w: 800, h: 800, dh: 48 }],
+    reference: [{ nazev: 'FC Hradec Králové', logo: '/logos/fchk.webp', w: 800, h: 800, dh: 48, odkaz: '/#video-stadion', odkazTitle: 'Video: kam se fanoušek FC Hradec Králové opravdu dívá' }],
     dukazy: [
       {
         typ: 'vlastni',
@@ -652,6 +652,7 @@ export const segmenty: Segment[] = [
       'Konkrétní doporučení pro rozhraní, prostředí nebo pracovní postup',
       'Společné předání výsledků internímu týmu a zapojeným dodavatelům',
     ],
+    reference: [{ nazev: 'Škoda Auto', logo: '/logos/skoda.webp', w: 1920, h: 630, dh: 32, odkaz: '/pripadove-studie/karierni-portal-automotive', odkazTitle: 'Případová studie: kariérní portál ŠKODA AUTO' }],
     dukazy: [
       {
         typ: 'vlastni',
