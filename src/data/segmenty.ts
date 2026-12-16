@@ -317,7 +317,10 @@ export const segmenty: Segment[] = [
       'Srovnání variant nebo současné a nové verze, pokud je součástí zadání',
       'Konkrétní doporučení a společné předání výsledků',
     ],
-    reference: [{ nazev: 'TEXO Plus', logo: '/logos/texopluslogo.webp', w: 216, h: 46 }],
+    reference: [
+      { nazev: 'TEXO Plus', logo: '/logos/texopluslogo.webp', w: 216, h: 46 },
+      { nazev: 'Destinační společnost Hradecko', logo: '/logos/hradecko.webp', w: 480, h: 253, dh: 40 },
+    ],
     dukazy: [
       {
         typ: 'vlastni',
@@ -326,6 +329,14 @@ export const segmenty: Segment[] = [
         text: 'Kariérní portál ŠKODA AUTO — eye-tracking se scénářem „najděte volné pozice" ukázal, že subjektivní hodnocení přehlednosti neodpovídá schopnosti splnit úkol. A/B porovnání plovoucího CTA přineslo měřitelné rozdíly ve fixačních metrikách i délce návštěvy. Výsledkem bylo zjednodušení cesty k pozicím a přestavba navigace.',
         metoda: 'Eye-tracking + dotazník · N = 102',
         odkaz: '/pripadove-studie/karierni-portal-automotive',
+      },
+      {
+        typ: 'vlastni',
+        vysledek: 'Každou pátou připomínku dodavatel uznal jako chybu',
+        nadpis: 'Pět návrhů webů prověřených dřív, než se schválila grafika.',
+        text: 'Destinační společnost Hradecko — klikací prototypy pěti nových webů jsme za tři dny posoudili z pohledu UX, přístupnosti a souladu se zadáním. Odborník zapsal 60 nálezů, žádný kritický; každý má místo na snímku a oporu v zadání, takže je dodavatel mohl rovnou vypořádat.',
+        metoda: 'Expertní posouzení + AI + kontrola přístupnosti · 5 webů',
+        odkaz: '/pripadove-studie/hradecko-posouzeni-navrhu-webu',
       },
       {
         typ: 'vlastni',
