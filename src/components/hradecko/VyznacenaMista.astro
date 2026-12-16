@@ -33,7 +33,7 @@ const telefon = [
     {pocitac.map((o) => (
       <figure>
         <a href={`/images/hradecko/${o.img}.webp`} target="_blank" rel="noopener" class="block border border-brand-black/20" aria-label={`Zvětšit: ${o.nadpis}`}>
-          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} width={o.w} height={o.h} loading="lazy" decoding="async" class="w-full h-auto" />
+          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} title={o.nadpis} width={o.w} height={o.h} loading="lazy" decoding="async" class="w-full h-auto" />
         </a>
         <figcaption class="mt-3">
           <p class="font-mono text-[11px] text-brand-black/60 tracking-wider mb-1.5">{o.stitek}</p>
@@ -47,7 +47,7 @@ const telefon = [
     {telefon.map((o) => (
       <figure class="grid grid-cols-2 gap-4 items-start sm:block">
         <a href={`/images/hradecko/${o.img}.webp`} target="_blank" rel="noopener" class="block border border-brand-black/20" aria-label={`Zvětšit: ${o.nadpis}`}>
-          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} width="640" height="1304" loading="lazy" decoding="async" class="w-full h-auto" />
+          <img src={`/images/hradecko/${o.img}.webp`} alt={o.alt} title={o.nadpis} width="640" height="1304" loading="lazy" decoding="async" class="w-full h-auto" />
         </a>
         <figcaption class="sm:mt-3">
           <p class="font-mono text-[11px] text-brand-black/60 tracking-wider mb-1.5">{o.stitek}</p>

@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import UkazkyVystupu from '../../components/UkazkyVystupu.astro';
 import { getCollection } from 'astro:content';
 import { mediaItems, mediaTypes, MEDIA_PAGE_LIVE } from '../../data/media';
 
@@ -19,7 +20,10 @@ export async function getStaticPaths() {
 }
 
 const { item, entry } = Astro.props;
-const { Content } = await entry!.render();
+const { Content, headings } = await entry!.render();
+// Kapitoly = kotvy do přepisu: kapitola se páruje s mezititulkem ### podle textu, jinak podle pořadí
+const h3 = headings.filter(h => h.depth === 3);
+const anchorFor = (title: string, idx: number) => (h3.find(h => h.text === title) ?? h3[idx])?.slug;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const typeLabel = { podcast: 'Podcast', reportaz: 'Reportáž', clanek: 'Článek' }[item.type];
 const typeAnchor = mediaTypes.find(t => t.type === item.type)?.anchor ?? '';
@@ -44,8 +48,20 @@ const pageTitle = item.seoTitle ?? `${item.title} (${typeLabel.toLowerCase()} ${
 const description = item.seoDescription ?? item.summary;
 const pageUrl = new URL(`/v-mediich/${item.slug}/`, Astro.site).href;
 
-const schema = item.youtubeId && item.date
-  ? [{
+const ogImage = item.ogImage ? new URL(item.ogImage, Astro.site).href : undefined;
+const hasVideo = Boolean(item.youtubeId && item.date);
+// Mluvčí: osoby se stabilním @id z /o-nas se odkazují, ostatní jen jménem (nic nedomýšlet)
+const PERSON_IDS: Record<string, string> = { 'Jan Petružálek': 'https://uxmind.cz/o-nas/#jan-petruzalek', 'Lukáš Koula': 'https://uxmind.cz/o-nas/#lukas-koula' };
+const mentions = (entry!.data.mluvci as string[]).map(n => (PERSON_IDS[n] ? { '@id': PERSON_IDS[n] } : { '@type': 'Person', name: n }));
+const schema = [
+  {
+    '@type': 'WebPage',
+    about: { '@id': 'https://uxmind.cz/#organization' },
+    ...(mentions.length ? { mentions } : {}),
+    ...(ogImage ? { primaryImageOfPage: ogImage } : {}),
+    ...(hasVideo ? { video: { '@id': `${pageUrl}#video` } } : {}),
+  },
+  ...(hasVideo ? [{
       '@type': 'VideoObject',
       '@id': `${pageUrl}#video`,
       name: item.title,
@@ -66,11 +82,11 @@ const schema = item.youtubeId && item.date
             url: ytAt(c.time),
           })) }
         : {}),
-    }]
-  : undefined;
+    }] : []),
+];
 ---
 
-<BaseLayout title={pageTitle} description={description} schema={schema} hreflang={false}>
+<BaseLayout title={pageTitle} description={description} image={item.ogImage} schema={schema} hreflang={false}>
   <Navbar />
 
   <main id="main-content" class="pt-32 pb-24">
@@ -97,9 +113,35 @@ const schema = item.youtubeId && item.date
         </div>
       </div>
 
+      {item.gallery?.length ? (
+        <UkazkyVystupu ids={item.gallery} label="[ Z NATÁČENÍ ]" nadpis="Takhle vypadají výstupy z měření" />
+      ) : null}
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Boční sloupec: hlavní body, kapitoly, související -->
-        <aside class="lg:col-span-4 space-y-12 lg:sticky lg:top-28 self-start">
+        <!-- Boční sloupec: kapitoly (kotvy do přepisu), hlavní body, související -->
+        <aside class="lg:col-span-4 space-y-12 lg:sticky lg:top-28 self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:pb-6">
+          {item.chapters?.length ? (
+            <section>
+              <h2 class="font-mono text-xs text-brand-black/60 tracking-widest uppercase mb-4">[ Kapitoly ]</h2>
+              <ol class="border border-brand-black/10 divide-y divide-brand-black/10">
+                {item.chapters.map((c, idx) => {
+                  const anchor = anchorFor(c.title, idx);
+                  const yt = ytAt(c.time);
+                  return (
+                    <li class="flex items-stretch">
+                      {anchor
+                        ? <a href={`#${anchor}`} data-kapitola={anchor} class="kapitola flex-1 flex gap-3 px-4 py-3 border-l-2 border-transparent hover:bg-[#2D62FC]/5 hover:text-[#2D62FC] transition-colors"><span class="font-mono text-xs text-brand-black/50 tabular-nums w-14 shrink-0 pt-0.5">{c.time}</span><span class="text-sm">{c.title}</span></a>
+                        : <div class="flex-1 flex gap-3 px-4 py-3"><span class="font-mono text-xs text-brand-black/50 tabular-nums w-14 shrink-0 pt-0.5">{c.time}</span><span class="text-sm">{c.title}</span></div>}
+                      {yt && (
+                        <a href={yt} target="_blank" rel="noopener noreferrer" title={`Přehrát od ${c.time} na YouTube`} aria-label={`Přehrát kapitolu ${c.title} od ${c.time} na YouTube`} class="shrink-0 flex items-center px-3 font-mono text-xs text-brand-black/40 hover:text-[#2D62FC] border-l border-brand-black/10">▶</a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          ) : null}
+
           {item.keyPoints?.length ? (
             <section>
               <h2 class="font-mono text-xs text-brand-black/60 tracking-widest uppercase mb-4">[ Hlavní body ]</h2>
@@ -108,25 +150,6 @@ const schema = item.youtubeId && item.date
                   <li class="flex gap-2 text-brand-black/80 leading-relaxed"><span class="font-mono text-xs pt-1" style="color:#2D62FC;">→</span>{k}</li>
                 ))}
               </ul>
-            </section>
-          ) : null}
-
-          {item.chapters?.length ? (
-            <section>
-              <h2 class="font-mono text-xs text-brand-black/60 tracking-widest uppercase mb-4">[ Kapitoly ]</h2>
-              <ol class="border border-brand-black/10 divide-y divide-brand-black/10">
-                {item.chapters.map(c => {
-                  const href = ytAt(c.time);
-                  const inner = <Fragment><span class="font-mono text-xs text-brand-black/50 tabular-nums w-14 shrink-0">{c.time}</span><span class="text-sm">{c.title}</span></Fragment>;
-                  return (
-                    <li>
-                      {href
-                        ? <a href={href} target="_blank" rel="noopener noreferrer" class="flex gap-3 px-4 py-3 hover:bg-[#2D62FC]/5 hover:text-[#2D62FC] transition-colors">{inner}</a>
-                        : <div class="flex gap-3 px-4 py-3">{inner}</div>}
-                    </li>
-                  );
-                })}
-              </ol>
             </section>
           ) : null}
 
@@ -154,7 +177,7 @@ const schema = item.youtubeId && item.date
               </p>
             )}
           </div>
-          <div class="prose max-w-none">
+          <div class="prose max-w-none [&_h3]:scroll-mt-28">
             <Content />
           </div>
         </section>
@@ -165,3 +188,23 @@ const schema = item.youtubeId && item.date
 
   <Footer />
 </BaseLayout>
+
+<script>
+  // Zvýraznění aktuální kapitoly při čtení přepisu
+  const odkazy = Array.from(document.querySelectorAll<HTMLAnchorElement>('a.kapitola'));
+  const nadpisy = odkazy.map(a => document.getElementById(a.dataset.kapitola || '')).filter(Boolean) as HTMLElement[];
+  if (odkazy.length && nadpisy.length && 'IntersectionObserver' in window) {
+    const aktivni = (id: string) => odkazy.forEach(a => {
+      const on = a.dataset.kapitola === id;
+      a.classList.toggle('text-[#2D62FC]', on);
+      a.classList.toggle('border-[#2D62FC]', on);
+      a.classList.toggle('bg-[#2D62FC]/5', on);
+      if (on) { a.setAttribute('aria-current', 'location'); a.scrollIntoView({ block: 'nearest' }); } else a.removeAttribute('aria-current');
+    });
+    const obs = new IntersectionObserver(entries => {
+      const vid = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (vid) aktivni(vid.target.id);
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    nadpisy.forEach(h => obs.observe(h));
+  }
+</script>
