@@ -324,6 +324,16 @@ const pageSchema = [
           </div>
         )}
 
+        {segment.reference && segment.reference.length > 0 && (
+          <div class="mb-12 flex flex-wrap items-center gap-x-10 gap-y-4 border-y border-brand-black/10 py-6">
+            <p class="font-mono text-xs text-brand-black/60 tracking-widest">[ SPOLUPRACOVALI JSME S ]</p>
+            {segment.reference.map((r) => (
+              <img src={`${base}${r.logo}`} alt={r.nazev} title={r.nazev} width={r.w} height={r.h} loading="lazy" decoding="async"
+                class="select-none" style={`height:${r.dh || 36}px; width:auto; max-width:180px; object-fit:contain; filter:grayscale(1); opacity:.65;`} />
+            ))}
+          </div>
+        )}
+
         {ciziDukazy.length > 0 && (
           <div>
             <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ DOLOŽENÉ POUŽITÍ VE SVĚTĚ ]</p>

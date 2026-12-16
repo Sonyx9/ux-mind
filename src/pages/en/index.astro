@@ -31,12 +31,12 @@ const homeStudies = [
 const gifSrc = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/hero.webp`;
 const yearSuffix = new Date().getFullYear().toString().slice(-2);
 
-const clientLogos = [
-  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/skoda.webp`, w: 1920, h: 630, alt: 'Škoda Auto' , dh: 50 },
-  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/fchk.webp`, w: 800, h: 800, alt: 'FC Hradec Králové' , dh: 54 },
+// Pás log: jen 4 největší značky; proklik tam, kde je studie/video (TEXO Plus → segment Weby, E-podlahovka → segment E-shopy)
+const clientLogos: { src: string; w: number; h: number; alt: string; dh?: number; href?: string; linkTitle?: string }[] = [
+  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/skoda.webp`, w: 1920, h: 630, alt: 'Škoda Auto', dh: 50, href: '/en/case-studies/career-portal-automotive', linkTitle: 'Case study: ŠKODA AUTO career portal' },
+  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/fchk.webp`, w: 800, h: 800, alt: 'FC Hradec Králové', dh: 54 },
   { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/uhk.svg`, w: 157, h: 37, alt: 'University of Hradec Králové' },
-  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/texopluslogo.webp`, w: 216, h: 46, alt: 'TEXO Plus' },
-  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/epodlahovka.webp`, w: 285, h: 49, alt: 'E-podlahovka' },
+  { src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/logos/hradecko.webp`, w: 480, h: 253, alt: 'Hradecko Destination Company', dh: 46 },
 ];
 ---
 
@@ -50,39 +50,23 @@ const clientLogos = [
   <!-- LOGO STRIP -->
   <div class="border-y border-brand-black/10 py-6" style="background:#FDFDFD;">
     <p class="font-mono text-xs tracking-widest text-brand-black/60 text-center mb-4">[ WE HAVE WORKED WITH ]</p>
-    <!-- Desktop: static strip -->
+    <!-- Desktop: statický pás -->
     <div class="hidden md:flex flex-wrap items-center justify-center gap-x-14 gap-y-6 px-6">
-      {clientLogos.map(({ src, alt, w, h, dh }) => (
-        <div class="px-4 py-1">
-          <img
-            src={src}
-            alt={alt}
-            title={alt}
-            width={w} height={h}
-            class="logo-strip-img select-none"
-            style={`height:${dh || 42}px; width:auto; max-width:170px; object-fit:contain; display:block;`}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      ))}
+      {clientLogos.map(({ src, alt, w, h, dh, href, linkTitle }) => {
+        const img = <img src={src} alt={alt} title={linkTitle || alt} width={w} height={h} class="logo-strip-img select-none" style={`height:${dh || 42}px; width:auto; max-width:170px; object-fit:contain; display:block;`} loading="lazy" decoding="async" />;
+        return href
+          ? <a href={href} class="logo-strip-link px-4 py-1 block" aria-label={linkTitle}>{img}</a>
+          : <div class="px-4 py-1">{img}</div>;
+      })}
     </div>
-    <!-- Mobil: tři hlavní loga v jednom řádku (Škoda, FC Hradec Králové, UHK) -->
-    <div class="md:hidden grid grid-cols-3 items-center gap-4 px-6">
-      {clientLogos.slice(0, 3).map(({ src, alt, w, h, dh }) => (
-        <div class="flex justify-center items-center min-w-0">
-          <img
-            src={src}
-            alt={alt}
-            title={alt}
-            width={w} height={h}
-            class="logo-strip-img select-none"
-            style={`height:${dh ? Math.round(dh * 36 / 42) : 30}px; width:auto; max-width:100%; object-fit:contain; display:block;`}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      ))}
+    <!-- Mobil: 4 loga ve mřížce 2 × 2 -->
+    <div class="md:hidden grid grid-cols-2 items-center gap-x-4 gap-y-5 px-8">
+      {clientLogos.map(({ src, alt, w, h, dh, href, linkTitle }) => {
+        const img = <img src={src} alt={alt} title={linkTitle || alt} width={w} height={h} class="logo-strip-img select-none" style={`height:${dh ? Math.round(dh * 36 / 42) : 30}px; width:auto; max-width:100%; object-fit:contain; display:block;`} loading="lazy" decoding="async" />;
+        return href
+          ? <a href={href} class="logo-strip-link tap-44 flex justify-center items-center min-w-0" aria-label={linkTitle}>{img}</a>
+          : <div class="flex justify-center items-center min-w-0">{img}</div>;
+      })}
     </div>
   </div>
 
@@ -90,6 +74,12 @@ const clientLogos = [
     .logo-strip-img {
       filter: grayscale(1);
       opacity: 0.65;
+      transition: filter .2s, opacity .2s;
+    }
+    .logo-strip-link:hover .logo-strip-img,
+    .logo-strip-link:focus-visible .logo-strip-img {
+      filter: grayscale(0);
+      opacity: 1;
     }
   </style>
 

@@ -64,6 +64,8 @@ export type Segment = {
   /** Uvozující odstavec sekce Důkaz (poctivé přiznání u segmentů bez reference) */
   dukazUvod?: string;
   dukazy: Dukaz[];
+  /** Loga klientů z oboru (pás „Spolupracovali jsme s“ v sekci Důkaz); cesta v public/ */
+  reference?: { nazev: string; logo: string; w: number; h: number; dh?: number }[];
   /** POVINNÉ — rozlišovač značky, na každé stránce */
   hranice: { nadpis: string; text: string };
   faq: { q: string; a: string }[];
@@ -173,6 +175,7 @@ export const segmenty: Segment[] = [
       'Srovnání variant, pokud je součástí zadání',
       'Konkrétní doporučení a společné předání výsledků',
     ],
+    reference: [{ nazev: 'E-podlahovka', logo: '/logos/epodlahovka.webp', w: 285, h: 49 }],
     dukazy: [
       {
         typ: 'vlastni',
@@ -314,6 +317,7 @@ export const segmenty: Segment[] = [
       'Srovnání variant nebo současné a nové verze, pokud je součástí zadání',
       'Konkrétní doporučení a společné předání výsledků',
     ],
+    reference: [{ nazev: 'TEXO Plus', logo: '/logos/texopluslogo.webp', w: 216, h: 46 }],
     dukazy: [
       {
         typ: 'vlastni',
