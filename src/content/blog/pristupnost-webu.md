@@ -52,7 +52,9 @@ Většinu chyb odhalíte už na klikacím prototypu nebo na statických obrazovk
 
 Běžný text potřebuje kontrast aspoň 4,5 : 1, velký text aspoň 3 : 1. Přesná pravidla popisuje <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C v kritériu Contrast (Minimum)</a>.
 
-Nejčastější chyba je bílý text na světlém podkladu: přes fotografii nebo přes zástupnou plochu, která v návrhu čeká na obrázek.
+Nejčastější chyba je bílý text na světlém podkladu: přes fotografii nebo přes zástupnou plochu, která v návrhu čeká na obrázek. Pomůže tmavý přechod pod textem, plný podklad, nebo text posunutý mimo obrázek.
+
+> **Zkušenost z praxe:** Při jednom z posledních posouzení návrhů měl bílý název na šedé ploše, která v návrhu čekala na fotku, kontrast pod 2 : 1. S fotografií by možná prošel, se zástupnou plochou ho skoro nešlo přečíst. Zástupný obsah proto kontrolujeme stejně jako ten finální.
 
 <figure class="viz my-10">
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
