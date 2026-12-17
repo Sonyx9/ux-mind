@@ -1,7 +1,7 @@
 ---
 // SKRYTÁ STRÁNKA (podtržítko = Astro ji nesestaví). Souhlasy potvrdil Lukáš 15. 12. 2026:
 // Destinační společnost Hradecko (jmenování + názvy webů), dodavatel webů (použití jeho hodnocení).
-// Spuštění: přejmenovat na hradecko-posouzeni-navrhu-webu.astro + přidat kartu do /pripadove-studie.
+// 17. 12. 2026: na přání klienta bez zmínek o přístupnosti a Kartě Hradecko (dodavatel je neměl v zadání).
 // Zdroj textu a čísel: Drive UXMIND_pripadova_studie_Hradecko (pripadova_studie.md, data.json, 13. 12. 2026).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
@@ -14,7 +14,7 @@ import UkazkaVieweru from '../../components/hradecko/UkazkaVieweru.astro';
 const fakta = [
   ["KLIENT", "Destinační společnost Hradecko"],
   ["CO SE POSUZOVALO", "Klikací prototypy pěti nových webů před schválením grafiky"],
-  ["METODA", "Expertní posouzení · pohled AI · strojová kontrola přístupnosti · porovnání se zadáním"],
+  ["METODA", "Expertní posouzení · pohled AI · porovnání se zadáním"],
   ["KDY", "29. 11.–1. 12. 2026"],
   ["VÝSTUPY", "Report 24 stran · prezentace 19 slidů · UX viewer se 16 obrazovkami"],
 ];
@@ -22,27 +22,25 @@ const fakta = [
 const zjisteni = [
   "Směr návrhů je správný. Pět webů tvoří vizuálně jednotnou rodinu, každý plní roli, kterou mu určuje zadání, a mobilní verze fungují. Připomínky mířily na provedení, ne na koncept.",
   "Odborník zapsal 60 nálezů a žádný nebyl kritický. Jediný s vysokou závažností se týkal orientace: v sekci Zážitky vypadala druhá a třetí úroveň stejně a ztrácel se v ní i sám hodnotitel.",
-  "Strojová kontrola přístupnosti webu našla 49 problémů. Bílý název dlaždice na šedé zástupné ploše měl kontrast jen 1,56 : 1, běžný text přitom potřebuje aspoň 4,5 : 1. Přístupnost nebyla součástí zadání a teď se do webů zapracovává.",
+  "Porovnání se zadáním ukázalo rozdíly hlavně u webů památek. Část z nich se později vysvětlila změnami, které zadavatel s dodavatelem dohodl až po vzniku zadávací analýzy.",
 ];
 
 const uhly = [
   { k: "ODBORNÍK UX MIND", t: "Odborný názor", d: "Čtyři volné průchody webů Hradecko.cz (počítač i telefon) a Bilavez.cz, 11 podstránek, 47 minut záznamu obrazovky s hlasovým komentářem." },
   { k: "POHLED AI", t: "Podnět k ověření", d: "Jazykový model posoudil úvodní strany všech pěti webů ze snímků a textu, bez klikání. Nálezy odborníka neznal." },
-  { k: "KONTROLA PŘÍSTUPNOSTI", t: "Měření, ne audit WCAG", d: "Automatický nástroj a měření kontrastu, struktury nadpisů a ovládání klávesnicí na úvodních stranách všech webů." },
   { k: "POROVNÁNÍ SE ZADÁNÍM", t: "Kontrola souladu", d: "Prototypy proti konkrétním bodům zadávací analýzy. Podrobně web Bílé věže a úvodní strana Kostela sv. Mikuláše." },
 ];
 
 const zdroje = [
   { z: "Nálezy odborníka", n: 60, v: "1", s: "18", l: "41", k: "4" },
   { z: "Podněty AI", n: 56, v: "0", s: "5", l: "51", k: "15" },
-  { z: "Strojové nálezy přístupnosti", n: 49, v: "–", s: "–", l: "–", k: "–" },
 ];
 
 const otazky = [
-  { k: "VIZUÁLNÍ PODOBA", d: "Jednotná hlavička, stejná stavba stránek a vlastní barevný akcent každého webu fungují. Doladit zbývala typografie na počítači, kde se na jedné obrazovce potkalo mnoho velikostí a řezů písma, a kontrast textů." },
+  { k: "VIZUÁLNÍ PODOBA", d: "Jednotná hlavička, stejná stavba stránek a vlastní barevný akcent každého webu fungují. Doladit zbývala typografie na počítači, kde se na jedné obrazovce potkalo mnoho velikostí a řezů písma." },
   { k: "ROZLOŽENÍ", d: "Hlavička s úvodním obrázkem zabírala na počítači 80 % první obrazovky, a to u všech pěti webů. Úvodní strana hlavního portálu měla 11 sekcí, zhruba 8 obrazovek. Mobilní verze působila střídměji." },
   { k: "PŘEHLEDNOST", d: "Dobře fungovaly odkazy „Na této stránce“, otevírací doba s dnešním stavem, spodní lišta na telefonu a mapa s filtry. Problém byl v úrovních sekce Zážitky, v tlačítku Zpět, které vracelo jinam, a v neoznačených odkazech na sesterské weby." },
-  { k: "CO DOPLNIT A PŘESUNOUT", d: "24 požadavků a 6 úprav na místě, každý s místem na webu a oporou v zadání nebo v pozorování. Třeba turistická slevová karta, se kterou zadání počítá, chyběla na všech webech. U památek byla na úvodní straně otevírací doba, ale cena vstupného až o stránku dál." },
+  { k: "CO DOPLNIT A PŘESUNOUT", d: "24 požadavků a 6 úprav na místě, každý s místem na webu a oporou v zadání nebo v pozorování. U památek byla na úvodní straně otevírací doba, ale cena vstupného až o stránku dál." },
 ];
 
 const soulad = [
@@ -58,16 +56,14 @@ const vystupy = [
 
 const dopad = [
   { p: 20, t: "Jasné chyby, většinou drobné", d: "Dodavatel je uznal a opraví ještě před spuštěním." },
-  { p: 15, t: "Přístupnost", d: "Podle původní dohody se neřešila. Nově se zapracovává." },
   { p: 15, t: "Rozpor se zadávací analýzou", d: "Dodavatel ho vysvětlil změnami, které se zadavatelem dohodl během podzimu. V analýze nebyly, takže jsme o nich nevěděli." },
-  { p: 50, t: "Ostatní podněty", d: "Vypořádané podle uvážení dodavatele nebo předané zadavateli k rozhodnutí." },
+  { p: 65, t: "Ostatní podněty a doporučení", d: "Vypořádané podle uvážení dodavatele nebo předané zadavateli k rozhodnutí." },
 ];
 
 const faq = [
   { q: "Testovali jste weby se skutečnými návštěvníky?", a: "Ne. Šlo o prototypy bez ostrého provozu, takže jsme zvolili expertní posouzení doplněné strojovými kontrolami. Zjištění říkají, kde návštěvník pravděpodobně narazí, ne jak často se to stane. To ukáže až testování s uživateli." },
-  { q: "Používali jste eye tracking?", a: "Ne. Tahle zakázka stála na průchodech odborníka, kontrole přístupnosti a porovnání se zadáním. Eye tracking dává smysl, když je potřeba změřit, kam se lidé na stránce skutečně dívají." },
+  { q: "Používali jste eye tracking?", a: "Ne. Tahle zakázka stála na průchodech odborníka, podnětech AI a porovnání se zadáním. Eye tracking dává smysl, když je potřeba změřit, kam se lidé na stránce skutečně dívají." },
   { q: "Jakou roli hrála AI?", a: "AI z přepisu komentáře odborníka sestavila poznámky s návrhem závažnosti, které pak odborník prošel. Samostatně posoudila úvodní strany a její podněty jsme vedli odděleně. Pod vedením odborníka pomohla sestavit report a prezentaci." },
-  { q: "Co se kontroluje u přístupnosti webu?", a: "Strojově jsme měřili kontrast textu vůči pozadí, strukturu nadpisů a ovládání klávesnicí. Taková kontrola rychle odhalí nejčastější problémy, třeba bílý text na světlém podkladu, ale nezachytí všechno. Shodu s pravidly WCAG potvrdí až podrobný audit přístupnosti." },
   { q: "Jak připomínkovat návrh při redesignu webu?", a: "Nejlépe ve fázi klikacího prototypu, před schválením grafiky. Ke každé připomínce patří místo na stránce a opora v zadání nebo v pozorování. Vyplatí se mít po ruce i zápisy změn dohodnutých po vzniku zadání: tady by dodavateli ušetřily vysvětlování zhruba 15 % postřehů." },
   { q: "Jak dlouho posouzení trvalo?", a: "Od podkladů po předání tři dny, 29. 11. až 1. 12. 2026." },
   { q: "Kdy má takové posouzení smysl?", a: "Mezi prototypem a schválením grafiky. Návrh už je vidět, ale změny jsou pořád levné. Hodí se, když máte připomínkovat návrh od dodavatele, chcete vědět, jestli odpovídá zadání, nebo potřebujete věcný podklad pro jednání s dodavatelem." },
@@ -94,7 +90,7 @@ const pageSchema = [
 
 <BaseLayout
   title="Case study: Redesign webů Hradecko – posouzení návrhů"
-  description="Redesign pěti webů Hradecka: návrhy jsme za tři dny prověřili z pohledu UX, přístupnosti a souladu se zadáním. Pětinu připomínek dodavatel uznal jako chyby."
+  description="Redesign pěti webů Hradecka: návrhy jsme za tři dny prověřili z pohledu UX a souladu se zadáním. Pětinu připomínek dodavatel uznal jako chyby."
   schema={pageSchema}
   image="/og/og-pripadovka-hradecko.jpg"
   hreflang={false}
@@ -158,8 +154,8 @@ const pageSchema = [
               <span class="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-brand-black" aria-hidden="true"></span>
               <span class="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-brand-black" aria-hidden="true"></span>
               <span class="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-brand-black" aria-hidden="true"></span>
-              <p class="font-mono text-xs tracking-widest mb-6"><span style="color:#2D62FC">03</span> <span class="text-brand-black/60">— ČTYŘI POHLEDY, KTERÉ SE NEOVLIVŇOVALY</span></p>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-brand-black/15 border border-brand-black/15">
+              <p class="font-mono text-xs tracking-widest mb-6"><span style="color:#2D62FC">03</span> <span class="text-brand-black/60">— TŘI POHLEDY, KTERÉ SE NEOVLIVŇOVALY</span></p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-brand-black/15 border border-brand-black/15">
                 {uhly.map(u => (
                   <div class="bg-brand-white p-5">
                     <p class="font-mono text-[11px] tracking-widest text-brand-black/60 mb-3">{u.k}</p>
@@ -174,7 +170,7 @@ const pageSchema = [
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-6"><span style="color:#2D62FC">04</span> <span class="text-brand-black/60">— CO JSME ZJISTILI</span></p>
-            <div class="mb-3" role="img" aria-label="Nálezy odborníka: 60, z toho 1 vysoká, 18 střední a 41 nízká závažnost. Podněty AI: 56, z toho 5 středních a 51 nízkých. Strojové nálezy přístupnosti: 49, bez hodnocení závažnosti.">
+            <div class="mb-3" role="img" aria-label="Nálezy odborníka: 60, z toho 1 vysoká, 18 střední a 41 nízká závažnost. Podněty AI: 56, z toho 5 středních a 51 nízkých.">
               <div class="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] text-brand-black/60 mb-5" aria-hidden="true">
                 <span><span class="inline-block w-2.5 h-2.5 mr-1.5 align-middle" style="background:#12235C"></span>VYSOKÁ</span>
                 <span><span class="inline-block w-2.5 h-2.5 mr-1.5 align-middle" style="background:#2D62FC"></span>STŘEDNÍ</span>
@@ -251,10 +247,7 @@ const pageSchema = [
             </div>
             <p class="text-brand-black/70 leading-relaxed mt-6">U každého tvrzení rozlišujeme tři stupně jistoty: ověřeno v prototypu nebo měřením, odborný úsudek a neověřeno. Výstupy na sebe odkazují, takže jde každé zjištění dohledat až ke zdroji.</p>
             <div class="mt-8"><UkazkaVieweru /></div>
-            <figure class="mt-8">
-              <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/pripadove-studie/hradecko/slide-sedm-bodu.webp`} alt="Slide z prezentace: sedm bodů k vyřešení před schválením grafiky" title="Slide z prezentace: sedm bodů k vyřešení před schválením grafiky" width="1600" height="900" loading="lazy" decoding="async" class="w-full border border-brand-black/10" />
-              <figcaption class="font-mono text-[11px] text-brand-black/60 mt-3">Sedm bodů k vyřešení před schválením grafiky. U každého je odkaz na oddíl zadávací analýzy.</figcaption>
-            </figure>
+
           </section>
 
           <section class="reveal mb-12 bg-brand-black text-brand-white p-7 md:p-9">
@@ -286,11 +279,7 @@ const pageSchema = [
               </div>
               <div class="flex gap-5 items-start border-l-2 pl-5" style="border-color:#2D62FC">
                 <p class="font-mono text-xs text-brand-black/60 mt-1 shrink-0">02</p>
-                <p class="text-brand-black/80 leading-relaxed"><strong>Kontroly navíc ohlásíme předem.</strong> Přístupnost nebyla v dohodě zadavatele s dodavatelem. Změřit ji se vyplatilo, příště ale řekneme dopředu, že ji zařazujeme a proč.</p>
-              </div>
-              <div class="flex gap-5 items-start border-l-2 pl-5" style="border-color:#2D62FC">
-                <p class="font-mono text-xs text-brand-black/60 mt-1 shrink-0">03</p>
-                <p class="text-brand-black/80 leading-relaxed"><strong>Oddělené zdroje se osvědčily.</strong> Nálezy odborníka, podněty AI, měření a porovnání se zadáním šly zvlášť. Dodavatel tak mohl každou skupinu vypořádat jinak a nic nemusel odmítnout jako celek.</p>
+                <p class="text-brand-black/80 leading-relaxed"><strong>Oddělené zdroje se osvědčily.</strong> Nálezy odborníka, podněty AI a porovnání se zadáním šly zvlášť. Dodavatel tak mohl každou skupinu vypořádat jinak a nic nemusel odmítnout jako celek.</p>
               </div>
             </div>
             <p class="text-brand-black/70 leading-relaxed mt-8">A limit, který platí dál: tři z pěti webů odborník sám neprocházel a nic se neověřovalo s uživateli. Neodesílali jsme formuláře ani nezkoušeli nákup vstupenek a jazykové verze. Rychlé expertní posouzení je dobrý filtr před schválením grafiky, testování s návštěvníky ale nenahradí.</p>
@@ -348,8 +337,6 @@ const pageSchema = [
           <dl class="px-5 pb-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
             <div><dt class="font-display font-bold mb-1">Klikací prototyp</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Návrh webu, kterým se dá procházet jako hotovým webem, ale ještě neběží naostro a část obsahu může být zástupná.</dd></div>
             <div><dt class="font-display font-bold mb-1">Expertní posouzení</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Odborník prochází web a hodnotí ho podle zkušenosti a ověřených zásad. Ukazuje pravděpodobné problémy, ne jejich četnost u návštěvníků.</dd></div>
-            <div><dt class="font-display font-bold mb-1">Kontrast textu</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Poměr jasu textu a pozadí. Běžný text by měl mít aspoň 4,5 : 1, jinak ho hůř přečtou lidé se slabším zrakem i kdokoli na slunci.</dd></div>
-            <div><dt class="font-display font-bold mb-1">WCAG</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Mezinárodní pravidla přístupnosti webu. Strojová kontrola zachytí jen část z nich, proto ji neoznačujeme jako audit shody.</dd></div>
             <div><dt class="font-display font-bold mb-1">Závažnost nálezu</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Odhad, jak moc problém návštěvníkovi překáží. Vysoká závažnost znamená, že může zabránit splnění úkolu.</dd></div>
             <div><dt class="font-display font-bold mb-1">UX viewer</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Interaktivní přehled obrazovek, ve kterém je každý nález vyznačený přímo na snímku a propojený se záznamem průchodu.</dd></div>
           </dl>

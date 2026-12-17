@@ -2,7 +2,7 @@
 title: "Přístupnost webu: co zkontrolovat, než schválíte grafiku"
 date: "2026-12-15"
 author: "Ing. Jan Petružálek, Ph.D."
-excerpt: "Přístupnost webu se nejlevněji opravuje v návrhu. Co zkontrolovat před schválením grafiky, co říká zákon a co jsme našli na pěti nových webech."
+excerpt: "Přístupnost webu se nejlevněji opravuje v návrhu. Co zkontrolovat před schválením grafiky, co říká zákon a kdy stačí automatická kontrola."
 coverImage: "/images/blog/pristupnost-webu-kontrast.webp"
 tags: ["Přístupnost", "UX Audit", "Redesign webu"]
 featured: true
@@ -11,12 +11,7 @@ draft: false
 
 Přístupnost webu znamená, že web zvládne používat i člověk, který hůř vidí, ovládá počítač jen klávesnicí nebo poslouchá stránku přes čtečku obrazovky. Nejlevněji se řeší v návrhu. Jeden špatně zvolený kontrast v grafice se jinak zopakuje na stovkách stránek.
 
-Nedávno jsme posuzovali prototypy pěti nových webů [Destinační společnosti Hradecko](/pripadove-studie/hradecko-posouzeni-navrhu-webu). Zadání přístupnost vůbec neřešilo, přesto strojová kontrola samotných úvodních stran našla 49 problémů.
-
-<figure class="viz my-10">
-  <img src="/images/blog/pristupnost-webu-posouzeni-v-cislech.webp" alt="Posouzení v číslech: 60 nálezů odborníka, 56 podnětů pohledu AI a 49 nálezů přístupnosti. Žádný nález nebyl kritický." title="Co posouzení pěti webů přineslo" width="1600" height="900" loading="lazy" decoding="async" class="w-full border border-brand-black/10" />
-  <figcaption class="font-mono text-[11px] text-brand-black/60 mt-3">Posouzení prototypů pěti webů Hradecka, stav k 1. 12. 2026.</figcaption>
-</figure>
+Projděte si, co zkontrolovat v návrhu, co říká zákon a kdy stačí automatická kontrola.
 
 ## Přehled základních údajů
 
@@ -32,8 +27,6 @@ Nedávno jsme posuzovali prototypy pěti nových webů [Destinační společnost
 ## Proč řešit přístupnost už v návrhu?
 
 V návrhu je oprava změna jedné barvy v grafickém manuálu. Po spuštění znamená zásah do šablon, obsahu a často i do smlouvy s dodavatelem.
-
-U zmíněných pěti webů přístupnost nebyla součástí dohody mezi zadavatelem a dodavatelem. Zařadili jsme ji do posouzení jako doplňkovou kontrolu a dodavatel ji pak začal do webů zapracovávat. Kdyby se na ni přišlo až po spuštění, platilo by se za předělávku.
 
 <figure class="viz my-10 border border-brand-black/10 p-6">
   <p class="font-mono text-xs tracking-widest text-brand-black/60 mb-6">[ KDY SE PŘÍSTUPNOST OPRAVUJE NEJSNÁZ ]</p>
@@ -59,20 +52,11 @@ Většinu chyb odhalíte už na klikacím prototypu nebo na statických obrazovk
 
 Běžný text potřebuje kontrast aspoň 4,5 : 1, velký text aspoň 3 : 1. Přesná pravidla popisuje <a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C v kritériu Contrast (Minimum)</a>.
 
-Nejčastější chyba je bílý text na světlém podkladu: přes fotografii nebo přes zástupnou plochu, která v návrhu čeká na obrázek. Na posuzovaných webech měl nejslabší bílý název dlaždice na šedé ploše kontrast 1,56 : 1, tedy zhruba třetinu potřebného. Pomůže tmavý přechod pod textem, plný podklad, nebo text posunutý mimo obrázek.
-
-<figure class="viz my-10 grid grid-cols-1 sm:grid-cols-5 gap-6 items-center border border-brand-black/10 p-6">
-  <img src="/images/hradecko/hradecko-dlazdice-telefon.webp" alt="Výřez návrhu Hradecko.cz na telefonu se čtyřmi dlaždicemi. Rámeček 1 vyznačuje dlaždici Gastronomie a pivovary, která místo fotografie má šedou plochu a její bílý název se špatně čte." title="Bílý název dlaždice na šedé ploše" width="640" height="1304" loading="lazy" decoding="async" class="sm:col-span-2 w-full border border-brand-black/20" />
-  <figcaption class="sm:col-span-3">
-    <p class="font-mono text-[11px] tracking-widest text-brand-black/60 mb-2">HRADECKO.CZ · TELEFON · MĚŘENÍ</p>
-    <p class="font-display font-bold text-xl leading-snug mb-2">Bílý název na šedé ploše: 1,56&nbsp;:&nbsp;1</p>
-    <p class="text-sm text-brand-black/70">Dlaždice (1) v návrhu ještě čekala na fotografii. Se zástupnou plochou její název skoro nejde přečíst. Zástupný obsah proto kontrolujte stejně jako ten finální.</p>
-  </figcaption>
-</figure>
+Nejčastější chyba je bílý text na světlém podkladu: přes fotografii nebo přes zástupnou plochu, která v návrhu čeká na obrázek.
 
 <figure class="viz my-10">
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-    <div><div class="p-5 h-32 flex flex-col justify-end" style="background:#CECECE;color:#fff"><p class="font-display font-bold text-xl">Otevřeno dnes 9–17 h</p></div><p class="font-display font-bold text-lg mt-2">1,6&nbsp;:&nbsp;1</p><p class="font-mono text-[11px] text-brand-black/60">NESPLŇUJE · JAKO NA POSUZOVANÝCH WEBECH</p></div>
+    <div><div class="p-5 h-32 flex flex-col justify-end" style="background:#CECECE;color:#fff"><p class="font-display font-bold text-xl">Otevřeno dnes 9–17 h</p></div><p class="font-display font-bold text-lg mt-2">1,6&nbsp;:&nbsp;1</p><p class="font-mono text-[11px] text-brand-black/60">NESPLŇUJE</p></div>
     <div><div class="p-5 h-32 flex flex-col justify-end" style="background:#949494;color:#fff"><p class="font-display font-bold text-xl">Otevřeno dnes 9–17 h</p></div><p class="font-display font-bold text-lg mt-2">3&nbsp;:&nbsp;1</p><p class="font-mono text-[11px] text-brand-black/60">JEN PRO VELKÝ TEXT</p></div>
     <div><div class="p-5 h-32 flex flex-col justify-end" style="background:#767676;color:#fff"><p class="font-display font-bold text-xl">Otevřeno dnes 9–17 h</p></div><p class="font-display font-bold text-lg mt-2">4,5&nbsp;:&nbsp;1</p><p class="font-mono text-[11px]" style="color:#2D62FC">SPLŇUJE WCAG 2.1 AA</p></div>
   </div>
@@ -96,22 +80,13 @@ Zkuste prototyp projít jen tabulátorem. Vidíte pořád, kde na stránce jste?
 
 ### Orientace a odkazy
 
-Úrovně menu musí jít od sebe na první pohled rozeznat. Odkaz, který vede na jiný web, by to měl dát najevo. Na posuzovaných webech vypadala druhá a třetí úroveň jedné sekce úplně stejně a hodnotitel se v ní při průchodu sám ztrácel. Byl to jediný nález s vysokou závažností z celého posouzení.
+Úrovně menu musí jít od sebe na první pohled rozeznat. Odkaz, který vede na jiný web, by to měl dát najevo.
 
 ### Velikost klikacích ploch a písma
 
 Tlačítka a odkazy musí jít na telefonu trefit prstem. Novější verze pravidel WCAG 2.2 počítá s klikací plochou aspoň 24 × 24 px. Text by měl zůstat čitelný i po zvětšení v prohlížeči na dvojnásobek. Hlídejte i plovoucí prvky, které se položí přes ovládání.
 
-<figure class="viz my-10 grid grid-cols-1 sm:grid-cols-5 gap-6 items-center border border-brand-black/10 p-6">
-  <img src="/images/hradecko/bila-vez-chat-telefon.webp" alt="Návrh úvodní stránky Bílé věže na telefonu. Rámeček 1 vyznačuje tlačítko chatu, které překrývá položku Zavolat ve spodní liště." title="Chat zakrýval volání" width="640" height="1304" loading="lazy" decoding="async" class="sm:col-span-2 w-full border border-brand-black/20" />
-  <figcaption class="sm:col-span-3">
-    <p class="font-mono text-[11px] tracking-widest text-brand-black/60 mb-2">BÍLÁ VĚŽ · TELEFON · PODNĚT AI</p>
-    <p class="font-display font-bold text-xl leading-snug mb-2">Chat zakrýval volání</p>
-    <p class="text-sm text-brand-black/70">Tlačítko chatu (1) leželo přes položku Zavolat ve spodní liště. Kdo chce zavolat, trefí chat. Šlo o podnět AI k ověření, ne o nález odborníka.</p>
-  </figcaption>
-</figure>
-
-> **Zkušenost z praxe:** Automatický nástroj našel na úvodních stranách pěti webů 49 problémů během pár minut. Změřil ale jen to, co jde změřit: kontrast, nadpisy, ovládání klávesnicí. Jestli dává smysl pořadí obsahu pro čtečku nebo jestli popisky obrázků něco říkají, musí posoudit člověk.
+> **Praktický tip:** Automatický nástroj najde nejhrubší chyby během pár minut, ale změří jen to, co jde změřit: kontrast, nadpisy, ovládání klávesnicí. Jestli dává smysl pořadí obsahu pro čtečku nebo jestli popisky obrázků něco říkají, musí posoudit člověk.
 
 ## Co říká zákon
 
@@ -142,7 +117,7 @@ Rozlišujte proto měření a audit shody. Strojová kontrola je filtr, který r
 3. **Projděte prototyp.** Kontrast, nadpisy, klávesnice, orientace v menu.
 4. **Ověřte hotový web před spuštěním.** Strojově i ručně, ideálně i s uživateli.
 
-Když přístupnost do zadání nedáte a objeví se až v připomínkách ke grafice, nastane přesně situace z našeho posouzení: dodavatel ji musí doplňovat dodatečně, přestože s ní původně nepočítal.
+Když přístupnost do zadání nedáte a objeví se až v připomínkách ke grafice, dodavatel ji oprávněně bere jako práci navíc a řeší se cena i termín.
 
 ## Na co se lidé často ptají
 
@@ -168,4 +143,4 @@ Ne. Dobrý kontrast ocení každý, kdo čte z telefonu na slunci. Ovládání k
 
 ## Závěrečné doporučení
 
-Přístupnost webu nechte řešit co nejdřív. Napište ji do zadání, zkontrolujte grafický manuál a projděte prototyp, než schválíte grafiku. Strojová kontrola je rychlý filtr, ne potvrzení shody. Když nevíte, jestli návrh od dodavatele obstojí, pomůže nezávislé posouzení. Jak vypadá v praxi, ukazuje [případová studie Hradecko](/pripadove-studie/hradecko-posouzeni-navrhu-webu). V rámci [UX auditu](/sluzby/ux-audit) projdeme návrh z pohledu použitelnosti i přístupnosti a dostanete seřazený seznam úprav s místem na stránce. Víc o tom, s čím pomáháme u [webů a aplikací](/segmenty/weby).
+Přístupnost webu nechte řešit co nejdřív. Napište ji do zadání, zkontrolujte grafický manuál a projděte prototyp, než schválíte grafiku. Strojová kontrola je rychlý filtr, ne potvrzení shody. Když nevíte, jestli návrh od dodavatele obstojí, pomůže nezávislé posouzení: v rámci [UX auditu](/sluzby/ux-audit) projdeme návrh z pohledu použitelnosti i přístupnosti a dostanete seřazený seznam úprav s místem na stránce. Víc o tom, s čím pomáháme u [webů a aplikací](/segmenty/weby).

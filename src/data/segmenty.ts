@@ -335,8 +335,8 @@ export const segmenty: Segment[] = [
         typ: 'vlastni',
         vysledek: 'Každou pátou připomínku dodavatel uznal jako chybu',
         nadpis: 'Pět návrhů webů prověřených dřív, než se schválila grafika.',
-        text: 'Destinační společnost Hradecko — klikací prototypy pěti nových webů jsme za tři dny posoudili z pohledu UX, přístupnosti a souladu se zadáním. Odborník zapsal 60 nálezů, žádný kritický; každý má místo na snímku a oporu v zadání, takže je dodavatel mohl rovnou vypořádat.',
-        metoda: 'Expertní posouzení + AI + kontrola přístupnosti · 5 webů',
+        text: 'Destinační společnost Hradecko — klikací prototypy pěti nových webů jsme za tři dny posoudili z pohledu UX a souladu se zadáním. Odborník zapsal 60 nálezů, žádný kritický; každý má místo na snímku a oporu v zadání, takže je dodavatel mohl rovnou vypořádat.',
+        metoda: 'Expertní posouzení + AI + porovnání se zadáním · 5 webů',
         odkaz: '/pripadove-studie/hradecko-posouzeni-navrhu-webu',
       },
       {
