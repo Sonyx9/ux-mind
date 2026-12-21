@@ -7,6 +7,13 @@ import Footer from '../components/Footer.astro';
 import YouTubeFacade from '../components/YouTubeFacade.astro';
 const homeStudies = [
   {
+    href: '/pripadove-studie/hradecko-posouzeni-navrhu-webu',
+    category: 'Destinační společnost Hradecko',
+    title: 'Každou pátou připomínku dodavatel uznal jako chybu.',
+    method: 'Expertní posouzení + porovnání se zadáním · 5 webů',
+    result: '24 požadavků na úpravy',
+  },
+  {
     href: '/pripadove-studie/karierni-portal-automotive',
     category: 'ŠKODA AUTO · kariérní portál',
     title: '40 % uchazečů nenašlo cestu k volným pozicím. Web přitom „vypadal přehledně“.',
@@ -19,13 +26,6 @@ const homeStudies = [
     title: 'Čím delší text, tím méně pozornosti.',
     method: 'Eye-tracking, AOI analýza · cca 120 respondentů',
     result: '92 % zaznamenalo CTA',
-  },
-  {
-    href: '/pripadove-studie/reklamni-bannery-smer-pohledu',
-    category: 'Reklamní kreativa',
-    title: 'Pohled postavy nasměroval pozornost návštěvníků.',
-    method: 'Eye-tracking experiment · N = 104',
-    result: 'ηp² = 0,11 · střední efekt',
   },
 ];
 
@@ -259,7 +259,7 @@ const clientLogos: { src: string; w: number; h: number; alt: string; dh?: number
     <div class="flex justify-between items-end mb-8 md:mb-12">
       <div>
         <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-2">[ PŘÍPADOVÉ STUDIE ]</p>
-        <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Co odhalilo<br/>měření<span style="color:#2D62FC">.</span></h2>
+        <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">Co jsme<br/>zjistili<span style="color:#2D62FC">.</span></h2>
       </div>
       <a href="/pripadove-studie" class="tap-44 font-mono text-xs tracking-widest border-b border-brand-black pb-1 hover:opacity-50 transition-opacity">
         VŠECHNY STUDIE →
