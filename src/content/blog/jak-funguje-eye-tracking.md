@@ -98,25 +98,43 @@ Ani spojení všech dat ale samo nic nerozhodne. Záznam může zkreslit rušiv�
 
 ## Na co se lidé často ptají
 
-### Je eye tracking totéž co heatmapa z Hotjaru nebo Microsoft Clarity?
-
-Ne. Tyto nástroje zaznamenávají kliky, pohyb myši a scrollování. Eye tracking měří skutečný pohled očí. Myš často leží jinde, než kam se člověk dívá, a heatmapa kliků proto neukáže, co lidé četli, ale neklikli na to.
-
-### Dá se eye tracking dělat přes obyčejnou webkameru?
-
-Dá, ale s menší přesností. Webkamera nemá infračervené přisvícení a hůř zvládá pohyb hlavy nebo horší světlo. Na hrubý odhad, které části stránky přitáhnou pozornost, to stačit může. Na detaily typu jednotlivé řádky v produktové kartě je lepší laboratorní eye tracker.
-
-### Omezují mobilní brýle respondenta?
-
-Málo. Brýle jsou lehké a záznamová jednotka se vejde do kapsy, takže se člověk může volně pohybovat po prodejně nebo stadionu. Proto se s nimi měří v reálném provozu, kde by stacionární eye tracker nešel použít.
-
-### Pro koho se eye tracking vyplatí?
-
-Pro každého, kdo rozhoduje o rozložení stránky, obalu, reklamy nebo prostoru a nechce to dělat podle názoru nejhlasitějšího člověka v týmu. Dlouho si ho kvůli ceně techniky dovolily hlavně velké firmy. Dnes dává smysl i e-shopu, který řeší konkrétní problém, třeba proč lidé nedokončují objednávku.
-
-### Musím hned objednat celou eye-trackingovou studii?
-
-Ne. Často stačí začít odborným posouzením webu bez kamery a běžnou analytikou, které odhalí většinu problémů. Eye tracking přichází na řadu až u míst, kde zbývá otázka, na kterou levnější metody neodpoví. Studii pak navrhujeme na míru konkrétní otázce, ne jako balík měření všeho.
+<div class="not-prose border-t border-brand-black/10 my-8">
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Je eye tracking totéž co heatmapa z Hotjaru nebo Microsoft Clarity?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Ne. Tyto nástroje zaznamenávají kliky, pohyb myši a scrollování. Eye tracking měří skutečný pohled očí. Myš často leží jinde, než kam se člověk dívá, a heatmapa kliků proto neukáže, co lidé četli, ale neklikli na to.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Dá se eye tracking dělat přes obyčejnou webkameru?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Dá, ale s menší přesností. Webkamera nemá infračervené přisvícení a hůř zvládá pohyb hlavy nebo horší světlo. Na hrubý odhad, které části stránky přitáhnou pozornost, to stačit může. Na detaily typu jednotlivé řádky v produktové kartě je lepší laboratorní eye tracker.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Omezují mobilní brýle respondenta?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Málo. Brýle jsou lehké a záznamová jednotka se vejde do kapsy, takže se člověk může volně pohybovat po prodejně nebo stadionu. Proto se s nimi měří v reálném provozu, kde by stacionární eye tracker nešel použít.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Pro koho se eye tracking vyplatí?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Pro každého, kdo rozhoduje o rozložení stránky, obalu, reklamy nebo prostoru a nechce to dělat podle názoru nejhlasitějšího člověka v týmu. Dlouho si ho kvůli ceně techniky dovolily hlavně velké firmy. Dnes dává smysl i e-shopu, který řeší konkrétní problém, třeba proč lidé nedokončují objednávku.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Musím hned objednat celou eye-trackingovou studii?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Ne. Často stačí začít odborným posouzením webu bez kamery a běžnou analytikou, které odhalí většinu problémů. Eye tracking přichází na řadu až u míst, kde zbývá otázka, na kterou levnější metody neodpoví. Studii pak navrhujeme na míru konkrétní otázce, ne jako balík měření všeho.</p>
+  </details>
+</div>
 
 ## Závěrečné doporučení
 
