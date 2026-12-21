@@ -123,25 +123,43 @@ Když přístupnost do zadání nedáte a objeví se až v připomínkách ke gr
 
 ## Na co se lidé často ptají
 
-### Co je přístupnost webu jednoduše?
-
-Web je přístupný, když ho zvládne používat co nejvíc lidí bez ohledu na zrak, sluch, pohyb nebo zařízení. Prakticky to znamená čitelný kontrast, logickou strukturu, ovládání klávesnicí a popisky, které rozumí i čtečka obrazovky.
-
-### Musí můj web splňovat přístupnost ze zákona?
-
-Weby veřejné správy ano, podle zákona č. 99/2019 Sb. Firmy od 28. června 2025 podle zákona č. 424/2023 Sb., pokud poskytují vyjmenované služby, typicky prodej spotřebitelům přes e-shop. Nejmenší podniky mají výjimky, konkrétní případ je dobré ověřit s právníkem.
-
-### Jaký kontrast textu je dostatečný?
-
-Podle WCAG 2.1 na úrovni AA aspoň 4,5 : 1 u běžného textu a 3 : 1 u velkého textu. Bílý text přes světlou fotografii tuhle hranici často nesplní ani zdaleka.
-
-### Jak rychle zjistím, jestli je web přístupný?
-
-Základní představu dá automatický nástroj za pár minut. Ten ale zachytí jen část problémů. Spolehlivý obraz dá až ruční kontrola podle WCAG doplněná průchodem klávesnicí a čtečkou obrazovky.
-
-### Je přístupnost jen pro lidi s postižením?
-
-Ne. Dobrý kontrast ocení každý, kdo čte z telefonu na slunci. Ovládání klávesnicí využijí lidé se zraněnou rukou a srozumitelná struktura pomáhá starším i spěchajícím návštěvníkům.
+<div class="not-prose border-t border-brand-black/10 my-8">
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Co je přístupnost webu jednoduše?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Web je přístupný, když ho zvládne používat co nejvíc lidí bez ohledu na zrak, sluch, pohyb nebo zařízení. Prakticky to znamená čitelný kontrast, logickou strukturu, ovládání klávesnicí a popisky, které rozumí i čtečka obrazovky.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Musí můj web splňovat přístupnost ze zákona?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Weby veřejné správy ano, podle zákona č. 99/2019 Sb. Firmy od 28. června 2025 podle zákona č. 424/2023 Sb., pokud poskytují vyjmenované služby, typicky prodej spotřebitelům přes e-shop. Nejmenší podniky mají výjimky, konkrétní případ je dobré ověřit s právníkem.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Jaký kontrast textu je dostatečný?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Podle WCAG 2.1 na úrovni AA aspoň 4,5 : 1 u běžného textu a 3 : 1 u velkého textu. Bílý text přes světlou fotografii tuhle hranici často nesplní ani zdaleka.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Jak rychle zjistím, jestli je web přístupný?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Základní představu dá automatický nástroj za pár minut. Ten ale zachytí jen část problémů. Spolehlivý obraz dá až ruční kontrola podle WCAG doplněná průchodem klávesnicí a čtečkou obrazovky.</p>
+  </details>
+  <details class="group border-b border-brand-black/10">
+    <summary class="flex justify-between items-center gap-6 cursor-pointer py-5 font-display text-lg md:text-xl font-bold list-none [&::-webkit-details-marker]:hidden">
+      Je přístupnost jen pro lidi s postižením?
+      <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+    </summary>
+    <p class="text-brand-black/70 leading-relaxed pb-6 max-w-3xl">Ne. Dobrý kontrast ocení každý, kdo čte z telefonu na slunci. Ovládání klávesnicí využijí lidé se zraněnou rukou a srozumitelná struktura pomáhá starším i spěchajícím návštěvníkům.</p>
+  </details>
+</div>
 
 ## Závěrečné doporučení
 
