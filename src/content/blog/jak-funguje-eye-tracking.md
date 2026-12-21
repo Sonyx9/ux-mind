@@ -3,16 +3,15 @@ title: "Jak funguje eye tracking a co z měření pozornosti vyčtete"
 date: "2026-12-21"
 author: "Ing. Jan Petružálek, Ph.D."
 excerpt: "Jak eye tracking měří pohled, čím se liší laboratoř od mobilních brýlí, co ukáže heatmapa a co ne. S čísly ze tří našich studií na 251 lidech."
-coverImage: "/images/blog/eye-tracking-fanousek-tribuna-fc-hradec-kralove.webp"
+coverImage: "/images/blog/eye-tracking-mobilni-bryle-tym-tribuna-fc-hradec-kralove.webp"
 tags: ["Eye Tracking", "UX Výzkum", "Terénní měření"]
-video: "https://www.youtube.com/watch?v=RbpnEFTicTE"
 featured: true
 draft: false
 ---
 
 Eye tracking měří, kam se člověk dívá, jak dlouho a v jakém pořadí. Kamera sleduje oko a software z toho spočítá bod na obrazovce nebo ve scéně, na který právě míří pohled. Výsledkem není názor respondenta, ale záznam toho, co skutečně viděl a co přehlédl.
 
-Jen ve třech studiích, ze kterých jsou čísla níž, jsme takhle v laboratoři změřili 251 lidí. Na fotce nahoře zase sleduje fanoušek s mobilními eye-trackingovými brýlemi zápas FC Hradec Králové a brýle zaznamenávají každý jeho pohled, od hřiště po reklamní mantinely.
+Jen ve třech studiích, ze kterých jsou čísla níž, jsme takhle v laboratoři změřili 251 lidí. Na fotce nahoře se chystá měření na tribuně FC Hradec Králové: dva lidé už mají nasazené mobilní eye-trackingové brýle a záznamovou jednotku v ruce.
 
 ## Přehled základních údajů
 
@@ -46,7 +45,13 @@ Záleží na tom, kde se rozhodování odehrává. Web, aplikace nebo reklamní 
   <figcaption class="font-mono text-[11px] text-brand-black/60 mt-3">Kalibrace brýlí před zápasem FC Hradec Králové, listopad 2026.</figcaption>
 </figure>
 
-Na zápase FC Hradec Králové jsme fanouškům nasadili brýle a zaznamenali jejich pohled od vstupu na stadion přes občerstvení až po penaltu. U takového měření nejde o jednu obrazovku, ale o celou návštěvu: které značení lidé najdou, kde bloudí a které reklamní plochy vůbec zaregistrují. Jak měření v terénu probíhá krok za krokem, ukazuje video výše a stránka [terénní měření](/sluzby/terenni-mereni).
+Na zápase FC Hradec Králové jsme fanouškům nasadili brýle a zaznamenali jejich pohled od vstupu na stadion přes občerstvení až po penaltu. U takového měření nejde o jednu obrazovku, ale o celou návštěvu: které značení lidé najdou, kde bloudí a které reklamní plochy vůbec zaregistrují. Jak měření v terénu probíhá krok za krokem, od nasazení brýlí po heatmapu, ukazuje tohle video. Podrobnosti najdete na stránce [terénní měření](/sluzby/terenni-mereni).
+
+<figure class="my-10">
+  <div class="aspect-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/RbpnEFTicTE" title="Jak funguje eye tracking v terénu? Od nasazení brýlí po heatmapu" class="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</figure>
 
 ## Co z měření vznikne: heatmapa, dráha pohledu a metriky
 
