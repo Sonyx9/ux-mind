@@ -4,20 +4,21 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { features } from '../../config';
 
-const fakta = [["METODA", "Eye-trackingový experiment"], ["VZOREK", "104 respondentů"], ["PROMĚNNÁ", "Směr pohledu postavy"], ["STATISTIKA", "F(1,102) = 12,57 · p < 0,001 · ηp² = 0,11"]];
-const zjisteni = ["Změna směru pohledu postavy statisticky významně ovlivnila rozložení vizuální pozornosti: F(1,102) = 12,57; p < 0,001.", "Velikost efektu ηp² = 0,11 odpovídá podle běžně používaných orientačních hranic středně velkému efektu.", "Kompozice postavy tedy v testovaných kreativách fungovala jako vizuální vodítko. Studie však neměřila kliknutí, zapamatování sdělení ani konverzi."];
+const fakta = [["METODA", "Eye-trackingový experiment, mezi-skupinový design"], ["VZOREK", "106 respondentů (53 žen), 18–31 let"], ["PROMĚNNÁ", "Pohlaví osoby na banneru (portrét muže vs. ženy)"], ["STATISTIKA", "F(1,102) = 12,57 · p < 0,001 · ηp² = 0,11"]];
+const zjisteni = ["Portrét ženy přitáhl víc fixací na oblast osoby než portrét muže: v průměru 3,45 vs. 2,21 fixace; F(1,102) = 12,57; p < 0,001; ηp² = 0,11, tedy středně velký efekt.", "Celkový počet fixací na banner byl u obou variant podobný (18,81 vs. 19,57) a na textu sdělení jich u varianty se ženou bylo méně (14,17 vs. 16,17). Pozornost tedy nepřibyla, část se jen přesunula od textu k portrétu. Tyto rozdíly jsou popisné, samostatně testované nebyly.", "Na pohlaví pozorovatele nezáleželo. Muži i ženy se dívali podobně, interakce nebyla významná (F(1,102) = 0,05; p = 0,816). Studie neměřila kliknutí, zapamatování sdělení ani konverzi."];
 const faq = [
-  { q: "Ovlivnil směr pohledu postavy pozornost?", a: "Ano, v testovaných kreativách a na vzorku 104 respondentů se rozložení pozornosti mezi variantami statisticky významně lišilo: p < 0,001; ηp² = 0,11." },
-  { q: "Znamená to, že máme postavu vždy otočit k CTA?", a: "Ne automaticky. Výsledek podporuje směr pohledu jako relevantní proměnnou kompozice. Vhodná varianta závisí na konkrétní fotografii, sdělení, formátu a cíli kreativy, proto doporučujeme porovnat reálné návrhy." },
+  { q: "Ovlivnil portrét na banneru, kam se lidé dívali?", a: "Ano. Na oblast osoby připadlo u portrétu ženy v průměru 3,45 fixace, u portrétu muže 2,21. Rozdíl byl na vzorku 106 respondentů statisticky významný (p < 0,001; ηp² = 0,11)." },
+  { q: "Znamená to, že máme do banneru dávat ženu?", a: "Ne. Víc pozornosti na portrétu neznamená víc pozornosti na sdělení. Celkový počet fixací na banner byl u obou variant podobný a na textu jich u varianty se ženou bylo méně. Nezávislá skupina navíc hodnotila jako přívětivější banner s mužem. Vhodná varianta závisí na cíli kreativy, proto doporučujeme porovnat reálné návrhy." },
+  { q: "Záleželo na tom, jestli se dívá muž, nebo žena?", a: "Ne. Interakce mezi pohlavím pozorovatele a variantou banneru nebyla statisticky významná (p = 0,816). Muži i ženy se na obě varianty dívali podobně." },
   { q: "Prokázala studie více kliknutí nebo konverzí?", a: "Ne. Studie měřila rozložení vizuální pozornosti, nikoli kliknutí, zapamatování, nákup nebo jinou obchodní metriku. Přesun pozornosti je důležitý mezikrok, ale sám o sobě nezaručuje akci." },
   { q: "Co znamená ηp² = 0,11?", a: "Parciální eta kvadrát popisuje velikost efektu v použitém statistickém modelu. Hodnota 0,11 se podle běžných orientačních hranic interpretuje jako středně velký efekt; neznamená však automaticky 11% nárůst výkonu kampaně." },
-  { q: "Co znamená p < 0,001?", a: "Pokud by směr pohledu ve skutečnosti neměl v použitém modelu žádný efekt a byly splněny jeho předpoklady, stejně nebo více výrazný výsledek by byl velmi neobvyklý. Hodnota p sama nepopisuje velikost ani obchodní hodnotu efektu." },
-  { q: "Musíme kvůli testu předělat celou kreativu?", a: "Ne nutně. Často stačí připravit kontrolované varianty fotografie, ořezu nebo polohy postavy. Ostatní prvky by měly zůstat co nejpodobnější, aby šel rozdíl smysluplně interpretovat." },
+  { q: "Co znamená p < 0,001?", a: "Pokud by portrét na banneru ve skutečnosti neměl v použitém modelu žádný efekt a byly splněny jeho předpoklady, stejně nebo více výrazný výsledek by byl velmi neobvyklý. Hodnota p sama nepopisuje velikost ani obchodní hodnotu efektu." },
+  { q: "Musíme kvůli testu předělat celou kreativu?", a: "Ne nutně. Často stačí připravit kontrolované varianty fotografie, ořezu nebo obsazení. Ostatní prvky by měly zůstat co nejpodobnější, aby šel rozdíl smysluplně interpretovat." },
 ];
 const pageSchema = [
   {
     '@type': 'Article',
-    headline: "Pohled postavy nasměroval pozornost návštěvníků.",
+    headline: "Portrét v banneru si vzal pozornost na úkor textu.",
     about: 'Eye tracking, UX výzkum',
     author: { '@type': 'Organization', name: 'UX MIND Research Lab s.r.o.' },
     inLanguage: 'cs',
@@ -34,8 +35,8 @@ const pageSchema = [
 ---
 
 <BaseLayout
-  title="Case study: Jak směr pohledu ovlivnil pozornost"
-  description="Eye-trackingový experiment se 104 respondenty: změna směru pohledu postavy ovlivnila rozložení pozornosti, F(1,102) = 12,57; p < 0,001; ηp² = 0,11."
+  title="Case study: Portrét v banneru a rozložení pozornosti"
+  description="Eye-trackingový experiment se 106 respondenty: portrét ženy přitáhl víc pohledů než portrét muže, ale na úkor textu. F(1,102) = 12,57; p < 0,001; ηp² = 0,11."
   schema={pageSchema}
 >
   <Navbar />
@@ -49,7 +50,7 @@ const pageSchema = [
       <div class="mt-8 mb-10">
         <span class="font-mono text-xs text-brand-black/60 border border-brand-black/20 px-2 py-0.5">Reklamní kreativa</span>
         <h1 class="font-display font-bold leading-tight tracking-tight mt-6 max-w-5xl" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-          Pohled postavy nasměroval pozornost návštěvníků<span style="color:#2D62FC">.</span>
+          Portrét v banneru si vzal pozornost na úkor textu<span style="color:#2D62FC">.</span>
         </h1>
       </div>
 
@@ -57,11 +58,11 @@ const pageSchema = [
       <div class="reveal relative overflow-hidden bg-brand-black text-brand-white mb-16 grid grid-cols-1 md:grid-cols-3">
         <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background-image: linear-gradient(rgba(252,252,252,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,252,252,0.05) 1px, transparent 1px); background-size: 25% 50%;"></div>
         <div class="relative p-7 md:p-9 border-t-4 border-t-brand-blue border-b md:border-b-0 md:border-r border-brand-white/15">
-          <p class="font-mono text-xs tracking-widest text-brand-white/60 mb-5">SMĚR POHLEDU</p>
-          <p class="font-display text-2xl md:text-3xl font-bold leading-tight">Změnil rozložení pozornosti</p>
+          <p class="font-mono text-xs tracking-widest text-brand-white/60 mb-5">PORTRÉT ŽENY</p>
+          <p class="font-display text-2xl md:text-3xl font-bold leading-tight">Víc pohledů na osobu, méně na text</p>
         </div>
         <div class="relative p-7 md:p-9 border-b md:border-b-0 md:border-r border-brand-white/15">
-          <p class="font-display font-bold leading-none tracking-tight mb-4" style="font-size: clamp(2.8rem, 6vw, 5rem);">104</p>
+          <p class="font-display font-bold leading-none tracking-tight mb-4" style="font-size: clamp(2.8rem, 6vw, 5rem);">106</p>
           <p class="text-brand-white/70 leading-relaxed">respondentů v experimentu</p>
         </div>
         <div class="relative p-7 md:p-9">
@@ -88,13 +89,13 @@ const pageSchema = [
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">02</span> <span class="text-brand-black/60">— CO BYLO POTŘEBA ZJISTIT</span></p>
-            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Změní směr pohledu postavy rozložení pozornosti v kreativě?</p>
-            <p class="text-brand-black/70 leading-relaxed">Lidská tvář v reklamě přitahuje pozornost. Experiment ověřoval, zda změna směru pohledu postavy ovlivní také to, jak respondenti rozdělí pozornost mezi tvář a další části testované kreativy.</p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Změní portrét muže, nebo ženy, kam se lidé na banneru dívají?</p>
+            <p class="text-brand-black/70 leading-relaxed">Tváře v reklamě přitahují pozornost. Experiment ověřoval, jestli záleží na tom, zda je na banneru realitní kanceláře muž, nebo žena, a jestli výsledek ovlivní pohlaví toho, kdo se dívá.</p>
           </section>
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">03</span> <span class="text-brand-black/60">— JAK PROBĚHLO MĚŘENÍ</span></p>
-            <p class="text-brand-black/70 leading-relaxed">Eye-trackingového experimentu se zúčastnilo 104 respondentů. Varianty kreativy se lišily směrem pohledu postavy a analýza porovnávala rozložení vizuální pozornosti mezi předem vyznačenými oblastmi.</p>
+            <p class="text-brand-black/70 leading-relaxed">Experimentu se zúčastnilo 106 respondentů (53 žen) ve věku 18–31 let. Polovina viděla banner s portrétem muže, druhá polovina stejný banner s portrétem ženy. V obou skupinách bylo zastoupení mužů a žen vyrovnané. Banner byl jedním ze 14 podnětů, každý se zobrazil na 7 sekund. Eye tracker zaznamenával pohled frekvencí 60 Hz a analýza porovnávala počet fixací v předem vyznačených oblastech: osoba, text a celý banner.</p>
           </section>
 
           <section class="reveal mb-12">
@@ -103,41 +104,45 @@ const pageSchema = [
           <span class="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-brand-black" aria-hidden="true"></span>
           <span class="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-brand-black" aria-hidden="true"></span>
           <span class="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-brand-black" aria-hidden="true"></span>
-              <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ PRINCIP TESTOVANÝCH VARIANT ]</p>
-              <svg viewBox="0 0 640 300" class="w-full" role="img" aria-label="Ilustrační schéma: směr pohledu postavy vede pozornost diváka">
-  <text x="0" y="18" font-family="monospace" font-size="12" letter-spacing="2" fill="rgba(10,10,10,0.6)">ILUSTRAČNÍ SCHÉMA VARIANT · NEJDE O HEATMAPU</text>
-  <g>
-    <rect x="0" y="40" width="300" height="180" fill="none" stroke="rgba(10,10,10,0.3)"/>
-    <circle cx="70" cy="110" r="26" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <circle cx="62" cy="105" r="3" fill="#0A0A0A"/><circle cx="80" cy="105" r="3" fill="#0A0A0A"/>
-    <rect x="200" y="140" width="70" height="46" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="8" y="250" font-family="monospace" font-size="11" fill="#0A0A0A">POHLED DO KAMERY</text>
-    <text x="8" y="268" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">varianta kompozice A</text>
-  </g>
-  <g>
-    <rect x="340" y="40" width="300" height="180" fill="none" stroke="rgba(10,10,10,0.3)"/>
-    <circle cx="410" cy="110" r="26" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <circle cx="424" cy="108" r="3" fill="#0A0A0A"/><circle cx="432" cy="112" r="3" fill="#0A0A0A"/>
-    <line x1="440" y1="118" x2="530" y2="152" stroke="#2D62FC" stroke-width="2" stroke-dasharray="4 4"/>
-    <rect x="540" y="140" width="70" height="46" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="348" y="250" font-family="monospace" font-size="11" fill="#0A0A0A">POHLED NA PRODUKT</text>
-    <text x="348" y="268" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">varianta kompozice B</text>
-  </g>
-  <text x="0" y="296" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">EFEKT VODÍTKA: F(1,102) = 12,57 · p &lt; 0,001 · ηp² = 0,11 (STŘEDNĚ VELKÝ EFEKT)</text>
+              <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ KAM SE PŘESUNULA POZORNOST ]</p>
+              <svg viewBox="0 0 640 300" class="w-full" role="img" aria-label="Graf: průměrný počet fixací na osobu, text a celý banner u varianty s mužem a se ženou">
+  <text x="0" y="18" font-family="monospace" font-size="12" letter-spacing="2" fill="rgba(10,10,10,0.6)">PRŮMĚRNÝ POČET FIXACÍ · N = 106</text>
+  <text x="0" y="66" font-family="monospace" font-size="11" fill="#0A0A0A">OSOBA</text>
+  <rect x="130" y="40" width="40" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="178" y="53" font-family="monospace" font-size="11" fill="#0A0A0A">2,21 · MUŽ</text>
+  <rect x="130" y="64" width="62" height="18" fill="#2D62FC"/>
+  <text x="200" y="77" font-family="monospace" font-size="11" fill="#0A0A0A">3,45 · ŽENA</text>
+  <text x="0" y="138" font-family="monospace" font-size="11" fill="#0A0A0A">TEXT</text>
+  <rect x="130" y="112" width="291" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="429" y="125" font-family="monospace" font-size="11" fill="#0A0A0A">16,17 · MUŽ</text>
+  <rect x="130" y="136" width="255" height="18" fill="#2D62FC"/>
+  <text x="393" y="149" font-family="monospace" font-size="11" fill="#0A0A0A">14,17 · ŽENA</text>
+  <text x="0" y="210" font-family="monospace" font-size="11" fill="#0A0A0A">CELÝ BANNER</text>
+  <rect x="130" y="184" width="352" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="490" y="197" font-family="monospace" font-size="11" fill="#0A0A0A">19,57 · MUŽ</text>
+  <rect x="130" y="208" width="339" height="18" fill="#2D62FC"/>
+  <text x="477" y="221" font-family="monospace" font-size="11" fill="#0A0A0A">18,81 · ŽENA</text>
+  <text x="0" y="296" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">ROZDÍL NA OSOBĚ: F(1,102) = 12,57 · p &lt; 0,001 · ηp² = 0,11</text>
 </svg>
             </div>
-            <p class="font-mono text-[11px] text-brand-black/60 mt-3">Schéma pouze vysvětluje manipulovanou proměnnou. Nezobrazuje skutečné stimuly ani heatmapu účastníků; statistika pochází z reálného měření.</p>
+            <p class="font-mono text-[11px] text-brand-black/60 mt-3">Průměrné počty fixací z disertační práce Jana Petružálka (UHK). Graf neukazuje skutečné bannery ani heatmapu. Statisticky testovaný byl rozdíl na oblasti osoby, ostatní rozdíly jsou popisné.</p>
+          </section>
+
+          <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
+            <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">04</span> <span class="text-brand-black/60">— CO DOTAZNÍK NEZACHYTIL</span></p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Lidé se víc dívali na ženu, ale přívětivější jim přišel banner s mužem.</p>
+            <p class="text-brand-black/70 leading-relaxed">Stejné dvě varianty hodnotila zvlášť skupina 82 lidí na sedmibodové škále přívětivosti. Banner s portrétem muže vyšel přívětivější (průměr 3,56 vs. 2,80; p = 0,028). To, na co se lidé dívají, a to, co se jim líbí, se tedy nemusí shodovat. Proto se vyplatí měřit obojí.</p>
           </section>
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">05</span> <span class="text-brand-black/60">— DOPORUČENÍ PRO PRAXI</span></p>
-            <p class="text-brand-black/70 leading-relaxed">Směr pohledu zahrnout mezi proměnné při návrhu a testování kreativy. Pokud má postava podpořit pozornost konkrétního sdělení nebo produktu, připravit kontrolované varianty a ověřit je společně s metrikami kampaně.</p>
+            <p class="text-brand-black/70 leading-relaxed">Fotku člověka v kreativě brát jako přepínač pozornosti, ne jako zesilovač. U banneru, který má předat konkrétní sdělení nebo cenu, počítat s tím, že výrazný portrét může ubrat pozornost textu. Obsazení fotky testovat jako proměnnou kreativy a neodvozovat ho z cílové skupiny, protože pohlaví diváka tu roli nehrálo. Dopad na kliknutí nebo konverzi ověřit metrikami kampaně.</p>
           </section>
 
           <section class="reveal bg-brand-black text-brand-white p-7 md:p-9">
             <p class="font-mono text-xs text-brand-white/60 tracking-widest mb-4">[ CO SI Z TOHO ODNÉST ]</p>
-            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-4">I malá změna kompozice může změnit rozložení pozornosti<span style="color:#2D62FC">.</span></p>
-            <p class="text-brand-white/70 leading-relaxed mb-7">Eye tracking pomůže vybrat variantu podle toho, co lidé skutečně zaznamenají. Dopad na kliknutí nebo konverzi je potřeba ověřit navazujícími daty.</p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-4">Fotka člověka pozornost nepřidá, ale přerozdělí<span style="color:#2D62FC">.</span></p>
+            <p class="text-brand-white/70 leading-relaxed mb-7">Eye tracking ukáže, kam se pozornost přesune, dotazník zase, jak kreativa působí. Výsledky platí pro testované bannery a vzorek mladých lidí 18–31 let. Dopad na prodej je potřeba ověřit dalšími daty.</p>
             <a href="/kontakt" class="inline-block border border-brand-white px-6 py-3 font-mono text-xs tracking-widest uppercase hover:bg-brand-white hover:text-brand-black transition-colors">PROBRAT TEST KREATIVY →</a>
           </section>
         </div>
@@ -189,9 +194,9 @@ const pageSchema = [
             <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
           <dl class="px-5 pb-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
-            <div><dt class="font-display font-bold mb-1">N (vzorek)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Počet lidí zahrnutých do analýzy. V této studii N = 104.</dd></div>
+            <div><dt class="font-display font-bold mb-1">N (vzorek)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Počet lidí zahrnutých do analýzy. V této studii N = 106.</dd></div>
             <div><dt class="font-display font-bold mb-1">F(1,102)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Hodnota testové statistiky a její stupně volnosti v použitém statistickém testu.</dd></div>
-            <div><dt class="font-display font-bold mb-1">p-hodnota</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Pomáhá posoudit, nakolik jsou data slučitelná s předpokladem, že směr pohledu neměl v použitém modelu žádný efekt.</dd></div>
+            <div><dt class="font-display font-bold mb-1">p-hodnota</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Pomáhá posoudit, nakolik jsou data slučitelná s předpokladem, že portrét na banneru neměl v použitém modelu žádný efekt.</dd></div>
             <div><dt class="font-display font-bold mb-1">ηp²</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Parciální eta kvadrát vyjadřuje velikost efektu v daném statistickém modelu. Není to procento zvýšení výkonu kampaně.</dd></div>
           </dl>
         </details>
@@ -247,7 +252,7 @@ const pageSchema = [
           </div>
           <h2 class="font-display text-2xl font-bold mb-3">Chcete projít studii podrobněji<span style="color:#2D62FC">?</span></h2>
           <p class="text-brand-white/70 text-sm leading-relaxed mb-6">Studie jsou zkráceny a anonymizovány.</p>
-          <form class="study-request space-y-4" data-pdf="" data-study="Pohled postavy nasměroval pozornost návštěvníků.">
+          <form class="study-request space-y-4" data-pdf="" data-study="Portrét v banneru si vzal pozornost na úkor textu.">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" />
             <div>
               <label for="sr-name" class="font-mono text-xs text-brand-white/70 tracking-widest block mb-2">JMÉNO *</label>

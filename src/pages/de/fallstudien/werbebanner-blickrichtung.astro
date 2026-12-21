@@ -4,20 +4,21 @@ import Navbar from '../../../components/Navbar.astro';
 import Footer from '../../../components/Footer.astro';
 import { features } from '../../../config';
 
-const fakta = [["METHODE", "Eye-Tracking-Experiment"], ["STICHPROBE", "104 Probanden"], ["VARIABLE", "Blickrichtung der Person"], ["STATISTIK", "F(1,102) = 12,57 · p < 0,001 · ηp² = 0,11"]];
-const zjisteni = ["Die Änderung der Blickrichtung der Figur beeinflusste die Verteilung der visuellen Aufmerksamkeit statistisch signifikant: F(1,102) = 12,57; p < 0,001.", "Die Effektgröße ηp² = 0,11 entspricht nach gängigen Orientierungswerten einem mittelgroßen Effekt.", "Die Komposition der Figur funktionierte in den getesteten Kreationen also als visueller Hinweisreiz. Die Studie maß jedoch keine Klicks, kein Erinnern der Botschaft und keine Konversion."];
+const fakta = [["METHODE", "Eye-Tracking-Experiment, Between-Subjects-Design"], ["STICHPROBE", "106 Probanden (53 Frauen), 18–31 Jahre"], ["VARIABLE", "Geschlecht der Person im Banner (Porträt Mann vs. Frau)"], ["STATISTIK", "F(1,102) = 12,57 · p < 0,001 · ηp² = 0,11"]];
+const zjisteni = ["Das Frauenporträt zog mehr Fixationen auf den Personenbereich als das Männerporträt: im Mittel 3,45 vs. 2,21 Fixationen; F(1,102) = 12,57; p < 0,001; ηp² = 0,11, also ein mittelgroßer Effekt.", "Die Gesamtzahl der Fixationen auf den Banner war bei beiden Varianten ähnlich (18,81 vs. 19,57), auf dem Text gab es bei der Variante mit der Frau weniger (14,17 vs. 16,17). Die Aufmerksamkeit nahm also nicht zu, ein Teil verlagerte sich nur vom Text zum Porträt. Diese Unterschiede sind deskriptiv und wurden nicht separat getestet.", "Das Geschlecht der Betrachter spielte keine Rolle. Männer und Frauen schauten ähnlich, die Interaktion war nicht signifikant (F(1,102) = 0,05; p = 0,816). Klicks, Erinnerung an die Botschaft oder Konversion wurden nicht gemessen."];
 const faq = [
-  { q: "Beeinflusste die Blickrichtung der Figur die Aufmerksamkeit?", a: "Ja, in den getesteten Kreationen und bei einer Stichprobe von 104 Probanden unterschied sich die Verteilung der Aufmerksamkeit zwischen den Varianten statistisch signifikant: p < 0,001; ηp² = 0,11." },
-  { q: "Bedeutet das, dass wir die Figur immer zum CTA ausrichten sollten?", a: "Nicht automatisch. Das Ergebnis bestätigt die Blickrichtung als relevante Kompositionsvariable. Die passende Variante hängt vom konkreten Foto, der Botschaft, dem Format und dem Ziel der Kreation ab, deshalb empfehlen wir, reale Entwürfe zu vergleichen." },
-  { q: "Belegte die Studie mehr Klicks oder Konversionen?", a: "Nein. Die Studie maß die Verteilung der visuellen Aufmerksamkeit, nicht Klicks, Erinnerung, Kauf oder eine andere Geschäftskennzahl. Die Verlagerung der Aufmerksamkeit ist ein wichtiger Zwischenschritt, garantiert aber allein keine Handlung." },
-  { q: "Was bedeutet ηp² = 0,11?", a: "Das partielle Eta-Quadrat beschreibt die Effektgröße im verwendeten statistischen Modell. Der Wert 0,11 wird nach gängigen Orientierungswerten als mittelgroßer Effekt interpretiert; er bedeutet jedoch nicht automatisch eine Steigerung der Kampagnenleistung um 11 %." },
-  { q: "Was bedeutet p < 0,001?", a: "Hätte die Blickrichtung im verwendeten Modell tatsächlich keinen Effekt und wären dessen Annahmen erfüllt, wäre ein ebenso oder noch deutlicheres Ergebnis sehr ungewöhnlich. Der p-Wert allein beschreibt weder die Größe noch den geschäftlichen Wert des Effekts." },
-  { q: "Müssen wir wegen des Tests die ganze Kreation neu gestalten?", a: "Nicht unbedingt. Oft genügt es, kontrollierte Varianten von Foto, Bildausschnitt oder Position der Figur vorzubereiten. Die übrigen Elemente sollten möglichst ähnlich bleiben, damit sich der Unterschied sinnvoll interpretieren lässt." },
+  { q: "Beeinflusste das Porträt im Banner, wohin die Menschen schauten?", a: "Ja. Auf den Personenbereich entfielen beim Frauenporträt im Mittel 3,45 Fixationen, beim Männerporträt 2,21. Der Unterschied war bei einer Stichprobe von 106 Probanden statistisch signifikant (p < 0,001; ηp² = 0,11)." },
+  { q: "Heißt das, wir sollten eine Frau in den Banner setzen?", a: "Nein. Mehr Aufmerksamkeit auf dem Porträt bedeutet nicht mehr Aufmerksamkeit auf der Botschaft. Die Gesamtzahl der Fixationen auf den Banner war bei beiden Varianten ähnlich, auf dem Text gab es bei der Variante mit der Frau weniger. Eine separate Gruppe bewertete zudem den Banner mit dem Mann als sympathischer. Die passende Variante hängt vom Ziel der Kreation ab, deshalb empfehlen wir, reale Entwürfe zu vergleichen." },
+  { q: "Spielte es eine Rolle, ob ein Mann oder eine Frau schaute?", a: "Nein. Die Interaktion zwischen dem Geschlecht der Betrachter und der Bannervariante war nicht statistisch signifikant (p = 0,816). Männer und Frauen schauten beide Varianten ähnlich an." },
+  { q: "Belegte die Studie mehr Klicks oder Konversionen?", a: "Nein. Die Studie maß die Verteilung der visuellen Aufmerksamkeit, nicht Klicks, Erinnerung, Kauf oder eine andere Geschäftskennzahl. Die Verlagerung der Aufmerksamkeit ist ein wichtiger Zwischenschritt, garantiert aber für sich genommen keine Handlung." },
+  { q: "Was bedeutet ηp² = 0,11?", a: "Das partielle Eta-Quadrat beschreibt die Effektgröße im verwendeten statistischen Modell. Der Wert 0,11 wird nach gängigen Orientierungswerten als mittelgroßer Effekt interpretiert; er bedeutet aber nicht automatisch eine Steigerung der Kampagnenleistung um 11 %." },
+  { q: "Was bedeutet p < 0,001?", a: "Hätte das Porträt im Banner im verwendeten Modell tatsächlich keinen Effekt und wären dessen Annahmen erfüllt, wäre ein ebenso oder noch deutlicheres Ergebnis sehr ungewöhnlich. Der p-Wert allein beschreibt weder die Größe noch den geschäftlichen Wert des Effekts." },
+  { q: "Müssen wir wegen des Tests die ganze Kreation neu gestalten?", a: "Nicht unbedingt. Oft genügt es, kontrollierte Varianten von Foto, Bildausschnitt oder Besetzung vorzubereiten. Die übrigen Elemente sollten möglichst gleich bleiben, damit sich der Unterschied sinnvoll interpretieren lässt." },
 ];
 const pageSchema = [
   {
     '@type': 'Article',
-    headline: "Der Blick der Figur lenkte die Aufmerksamkeit der Besucher.",
+    headline: "Das Porträt im Banner zog Aufmerksamkeit vom Text ab.",
     about: 'Eye Tracking, UX-Forschung',
     author: { '@type': 'Organization', name: 'UX MIND Research Lab s.r.o.' },
     inLanguage: 'de',
@@ -35,8 +36,8 @@ const pageSchema = [
 
 <BaseLayout
   lang="de"
-  title="Fallstudie: Wie die Blickrichtung die Aufmerksamkeit beeinflusste"
-  description="Eye-Tracking-Experiment mit 104 Probanden: Die Änderung der Blickrichtung der Figur beeinflusste die Verteilung der Aufmerksamkeit, F(1,102) = 12,57; p < 0,001; ηp² = 0,11."
+  title="Fallstudie: Porträt im Banner und Verteilung der Aufmerksamkeit"
+  description="Eye-Tracking-Experiment mit 106 Probanden: Ein Frauenporträt zog mehr Blicke an als ein Männerporträt, aber auf Kosten des Textes. F(1,102) = 12,57; p < 0,001; ηp² = 0,11."
   schema={pageSchema}
 >
   <Navbar />
@@ -50,7 +51,7 @@ const pageSchema = [
       <div class="mt-8 mb-10">
         <span class="font-mono text-xs text-brand-black/60 border border-brand-black/20 px-2 py-0.5">Werbekreation</span>
         <h1 class="font-display font-bold leading-tight tracking-tight mt-6 max-w-5xl" style="font-size: clamp(2.5rem, 6vw, 5.5rem);">
-          Der Blick der Figur lenkte die Aufmerksamkeit der Besucher<span style="color:#2D62FC">.</span>
+          Das Porträt im Banner zog Aufmerksamkeit vom Text ab<span style="color:#2D62FC">.</span>
         </h1>
       </div>
 
@@ -58,11 +59,11 @@ const pageSchema = [
       <div class="reveal relative overflow-hidden bg-brand-black text-brand-white mb-16 grid grid-cols-1 md:grid-cols-3">
         <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background-image: linear-gradient(rgba(252,252,252,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,252,252,0.05) 1px, transparent 1px); background-size: 25% 50%;"></div>
         <div class="relative p-7 md:p-9 border-t-4 border-t-brand-blue border-b md:border-b-0 md:border-r border-brand-white/15">
-          <p class="font-mono text-xs tracking-widest text-brand-white/60 mb-5">BLICKRICHTUNG</p>
-          <p class="font-display text-2xl md:text-3xl font-bold leading-tight">Veränderte die Verteilung der Aufmerksamkeit</p>
+          <p class="font-mono text-xs tracking-widest text-brand-white/60 mb-5">FRAUENPORTRÄT</p>
+          <p class="font-display text-2xl md:text-3xl font-bold leading-tight">Mehr Blicke auf die Person, weniger auf den Text</p>
         </div>
         <div class="relative p-7 md:p-9 border-b md:border-b-0 md:border-r border-brand-white/15">
-          <p class="font-display font-bold leading-none tracking-tight mb-4" style="font-size: clamp(2.8rem, 6vw, 5rem);">104</p>
+          <p class="font-display font-bold leading-none tracking-tight mb-4" style="font-size: clamp(2.8rem, 6vw, 5rem);">106</p>
           <p class="text-brand-white/70 leading-relaxed">Probanden im Experiment</p>
         </div>
         <div class="relative p-7 md:p-9">
@@ -89,13 +90,13 @@ const pageSchema = [
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">02</span> <span class="text-brand-black/60">— WAS HERAUSZUFINDEN WAR</span></p>
-            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Verändert die Blickrichtung der Figur die Verteilung der Aufmerksamkeit in der Kreation?</p>
-            <p class="text-brand-black/70 leading-relaxed">Ein menschliches Gesicht in der Werbung zieht Aufmerksamkeit an. Das Experiment prüfte, ob eine Änderung der Blickrichtung der Figur auch beeinflusst, wie Probanden ihre Aufmerksamkeit zwischen dem Gesicht und den übrigen Teilen der getesteten Kreation aufteilen.</p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Verändert ein Männer- oder Frauenporträt, wohin Menschen auf einem Banner schauen?</p>
+            <p class="text-brand-black/70 leading-relaxed">Gesichter in der Werbung ziehen Aufmerksamkeit an. Das Experiment prüfte, ob es eine Rolle spielt, ob auf dem Banner einer Immobilienagentur ein Mann oder eine Frau zu sehen ist, und ob das Geschlecht der Betrachter das Ergebnis beeinflusst.</p>
           </section>
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">03</span> <span class="text-brand-black/60">— WIE DIE MESSUNG ABLIEF</span></p>
-            <p class="text-brand-black/70 leading-relaxed">An dem Eye-Tracking-Experiment nahmen 104 Probanden teil. Die Varianten der Kreation unterschieden sich in der Blickrichtung der Figur, und die Analyse verglich die Verteilung der visuellen Aufmerksamkeit zwischen vorab markierten Bereichen.</p>
+            <p class="text-brand-black/70 leading-relaxed">An dem Experiment nahmen 106 Probanden (53 Frauen) im Alter von 18–31 Jahren teil. Die Hälfte sah den Banner mit einem Männerporträt, die andere Hälfte denselben Banner mit einem Frauenporträt. Männer und Frauen waren in beiden Gruppen gleich verteilt. Der Banner war einer von 14 Stimuli, jeder wurde 7 Sekunden gezeigt. Der Eye-Tracker zeichnete den Blick mit 60 Hz auf, die Analyse verglich die Anzahl der Fixationen in vorab definierten Bereichen: Person, Text und gesamter Banner.</p>
           </section>
 
           <section class="reveal mb-12">
@@ -104,41 +105,45 @@ const pageSchema = [
           <span class="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-brand-black" aria-hidden="true"></span>
           <span class="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-brand-black" aria-hidden="true"></span>
           <span class="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-brand-black" aria-hidden="true"></span>
-              <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ PRINZIP DER GETESTETEN VARIANTEN ]</p>
-              <svg viewBox="0 0 640 300" class="w-full" role="img" aria-label="Illustratives Schema: die Blickrichtung der Figur lenkt die Aufmerksamkeit des Betrachters">
-  <text x="0" y="18" font-family="monospace" font-size="12" letter-spacing="2" fill="rgba(10,10,10,0.6)">ILLUSTRATIVES SCHEMA DER VARIANTEN · KEINE HEATMAP</text>
-  <g>
-    <rect x="0" y="40" width="300" height="180" fill="none" stroke="rgba(10,10,10,0.3)"/>
-    <circle cx="70" cy="110" r="26" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <circle cx="62" cy="105" r="3" fill="#0A0A0A"/><circle cx="80" cy="105" r="3" fill="#0A0A0A"/>
-    <rect x="200" y="140" width="70" height="46" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="8" y="250" font-family="monospace" font-size="11" fill="#0A0A0A">BLICK IN DIE KAMERA</text>
-    <text x="8" y="268" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">Kompositionsvariante A</text>
-  </g>
-  <g>
-    <rect x="340" y="40" width="300" height="180" fill="none" stroke="rgba(10,10,10,0.3)"/>
-    <circle cx="410" cy="110" r="26" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <circle cx="424" cy="108" r="3" fill="#0A0A0A"/><circle cx="432" cy="112" r="3" fill="#0A0A0A"/>
-    <line x1="440" y1="118" x2="530" y2="152" stroke="#2D62FC" stroke-width="2" stroke-dasharray="4 4"/>
-    <rect x="540" y="140" width="70" height="46" fill="none" stroke="#0A0A0A" stroke-width="2"/>
-    <text x="348" y="250" font-family="monospace" font-size="11" fill="#0A0A0A">BLICK AUF DAS PRODUKT</text>
-    <text x="348" y="268" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">Kompositionsvariante B</text>
-  </g>
-  <text x="0" y="296" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">EFFEKT DES HINWEISREIZES: F(1,102) = 12,57 · p &lt; 0,001 · ηp² = 0,11 (MITTELGROSSER EFFEKT)</text>
+              <p class="font-mono text-xs text-brand-black/60 tracking-widest mb-6">[ WOHIN SICH DIE AUFMERKSAMKEIT VERLAGERTE ]</p>
+              <svg viewBox="0 0 640 300" class="w-full" role="img" aria-label="Diagramm: durchschnittliche Anzahl der Fixationen auf Person, Text und gesamten Banner bei der Variante mit Mann und mit Frau">
+  <text x="0" y="18" font-family="monospace" font-size="12" letter-spacing="2" fill="rgba(10,10,10,0.6)">DURCHSCHNITTLICHE ANZAHL DER FIXATIONEN · N = 106</text>
+  <text x="0" y="66" font-family="monospace" font-size="11" fill="#0A0A0A">PERSON</text>
+  <rect x="130" y="40" width="40" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="178" y="53" font-family="monospace" font-size="11" fill="#0A0A0A">2,21 · MANN</text>
+  <rect x="130" y="64" width="62" height="18" fill="#2D62FC"/>
+  <text x="200" y="77" font-family="monospace" font-size="11" fill="#0A0A0A">3,45 · FRAU</text>
+  <text x="0" y="138" font-family="monospace" font-size="11" fill="#0A0A0A">TEXT</text>
+  <rect x="130" y="112" width="291" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="429" y="125" font-family="monospace" font-size="11" fill="#0A0A0A">16,17 · MANN</text>
+  <rect x="130" y="136" width="255" height="18" fill="#2D62FC"/>
+  <text x="393" y="149" font-family="monospace" font-size="11" fill="#0A0A0A">14,17 · FRAU</text>
+  <text x="0" y="210" font-family="monospace" font-size="11" fill="#0A0A0A">GESAMTER BANNER</text>
+  <rect x="130" y="184" width="352" height="18" fill="rgba(10,10,10,0.35)"/>
+  <text x="490" y="197" font-family="monospace" font-size="11" fill="#0A0A0A">19,57 · MANN</text>
+  <rect x="130" y="208" width="339" height="18" fill="#2D62FC"/>
+  <text x="477" y="221" font-family="monospace" font-size="11" fill="#0A0A0A">18,81 · FRAU</text>
+  <text x="0" y="296" font-family="monospace" font-size="11" fill="rgba(10,10,10,0.6)">UNTERSCHIED AUF DER PERSON: F(1,102) = 12,57 · p &lt; 0,001 · ηp² = 0,11</text>
 </svg>
             </div>
-            <p class="font-mono text-[11px] text-brand-black/60 mt-3">Das Schema erklärt lediglich die manipulierte Variable. Es zeigt weder die tatsächlichen Stimuli noch eine Heatmap der Probanden; die Statistik stammt aus einer realen Messung.</p>
+            <p class="font-mono text-[11px] text-brand-black/60 mt-3">Durchschnittliche Fixationszahlen aus der Dissertation von Jan Petružálek (UHK). Das Diagramm zeigt weder die tatsächlichen Banner noch eine Heatmap. Statistisch getestet wurde nur der Unterschied im Personenbereich, die übrigen Unterschiede sind deskriptiv.</p>
+          </section>
+
+          <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
+            <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">04</span> <span class="text-brand-black/60">— WAS DER FRAGEBOGEN NICHT ERFASSTE</span></p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-5">Die Probanden schauten mehr auf die Frau, fanden aber den Banner mit dem Mann sympathischer.</p>
+            <p class="text-brand-black/70 leading-relaxed">Eine separate Gruppe von 82 Personen bewertete dieselben zwei Varianten auf einer siebenstufigen Skala. Der Banner mit dem Männerporträt schnitt sympathischer ab (Mittelwert 3,56 vs. 2,80; p = 0,028). Worauf Menschen schauen und was ihnen gefällt, muss also nicht übereinstimmen. Deshalb lohnt es sich, beides zu messen.</p>
           </section>
 
           <section class="reveal mb-12 border-t border-brand-black/10 pt-10">
             <p class="font-mono text-xs tracking-widest mb-4"><span style="color:#2D62FC">05</span> <span class="text-brand-black/60">— EMPFEHLUNG FÜR DIE PRAXIS</span></p>
-            <p class="text-brand-black/70 leading-relaxed">Die Blickrichtung als Variable in Entwurf und Test der Kreation einbeziehen. Soll die Figur die Aufmerksamkeit auf eine konkrete Botschaft oder ein Produkt lenken, kontrollierte Varianten vorbereiten und sie gemeinsam mit den Kampagnenkennzahlen überprüfen.</p>
+            <p class="text-brand-black/70 leading-relaxed">Das Foto einer Person in der Kreation als Schalter der Aufmerksamkeit verstehen, nicht als Verstärker. Bei einem Banner, der eine konkrete Botschaft oder einen Preis vermitteln soll, damit rechnen, dass ein auffälliges Porträt dem Text Aufmerksamkeit nimmt. Die Besetzung des Fotos als Variable der Kreation testen und nicht aus der Zielgruppe ableiten, denn das Geschlecht der Betrachter spielte hier keine Rolle. Die Wirkung auf Klicks oder Konversion mit Kampagnenkennzahlen prüfen.</p>
           </section>
 
           <section class="reveal bg-brand-black text-brand-white p-7 md:p-9">
             <p class="font-mono text-xs text-brand-white/60 tracking-widest mb-4">[ WAS SICH DARAUS MITNEHMEN LÄSST ]</p>
-            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-4">Schon eine kleine Änderung der Komposition kann die Verteilung der Aufmerksamkeit verändern<span style="color:#2D62FC">.</span></p>
-            <p class="text-brand-white/70 leading-relaxed mb-7">Eye Tracking hilft, die Variante danach auszuwählen, was Menschen tatsächlich wahrnehmen. Die Wirkung auf Klicks oder Konversion muss mit nachgelagerten Daten überprüft werden.</p>
+            <p class="font-display text-xl md:text-2xl font-bold leading-snug mb-4">Ein Foto einer Person bringt keine zusätzliche Aufmerksamkeit, es verteilt sie um<span style="color:#2D62FC">.</span></p>
+            <p class="text-brand-white/70 leading-relaxed mb-7">Eye Tracking zeigt, wohin sich die Aufmerksamkeit verlagert, ein Fragebogen, wie die Kreation wirkt. Die Ergebnisse gelten für die getesteten Banner und eine Stichprobe junger Menschen von 18–31 Jahren. Die Wirkung auf den Absatz ist mit weiteren Daten zu prüfen.</p>
             <a href="/de/kontakt" class="inline-block border border-brand-white px-6 py-3 font-mono text-xs tracking-widest uppercase hover:bg-brand-white hover:text-brand-black transition-colors">KREATIVTEST BESPRECHEN →</a>
           </section>
         </div>
@@ -190,9 +195,9 @@ const pageSchema = [
             <span class="font-mono text-xl shrink-0 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
           <dl class="px-5 pb-6 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-5">
-            <div><dt class="font-display font-bold mb-1">N (Stichprobe)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Anzahl der in die Analyse einbezogenen Personen. In dieser Studie N = 104.</dd></div>
+            <div><dt class="font-display font-bold mb-1">N (Stichprobe)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Anzahl der in die Analyse einbezogenen Personen. In dieser Studie N = 106.</dd></div>
             <div><dt class="font-display font-bold mb-1">F(1,102)</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Wert der Teststatistik und ihre Freiheitsgrade im verwendeten statistischen Test.</dd></div>
-            <div><dt class="font-display font-bold mb-1">p-Wert</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Hilft zu beurteilen, wie gut die Daten mit der Annahme vereinbar sind, dass die Blickrichtung im verwendeten Modell keinen Effekt hatte.</dd></div>
+            <div><dt class="font-display font-bold mb-1">p-Wert</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Hilft zu beurteilen, wie gut die Daten mit der Annahme vereinbar sind, dass das Porträt im Banner im verwendeten Modell keinen Effekt hatte.</dd></div>
             <div><dt class="font-display font-bold mb-1">ηp²</dt><dd class="text-sm text-brand-black/70 leading-relaxed">Das partielle Eta-Quadrat drückt die Effektgröße im jeweiligen statistischen Modell aus. Es ist kein Prozentsatz der Steigerung der Kampagnenleistung.</dd></div>
           </dl>
         </details>
@@ -248,7 +253,7 @@ const pageSchema = [
           </div>
           <h2 class="font-display text-2xl font-bold mb-3">Möchten Sie die Studie im Detail durchgehen<span style="color:#2D62FC">?</span></h2>
           <p class="text-brand-white/70 text-sm leading-relaxed mb-6">Die Studien sind gekürzt und anonymisiert.</p>
-          <form class="study-request space-y-4" data-pdf="" data-study="Der Blick der Figur lenkte die Aufmerksamkeit der Besucher.">
+          <form class="study-request space-y-4" data-pdf="" data-study="Das Porträt im Banner zog Aufmerksamkeit vom Text ab.">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" />
             <div>
               <label for="sr-name" class="font-mono text-xs text-brand-white/70 tracking-widest block mb-2">NAME *</label>
